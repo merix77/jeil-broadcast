@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/sheet.js": { "maxDuration": 30 },
+    "api/speak.js": { "maxDuration": 60 }
+  }
+}

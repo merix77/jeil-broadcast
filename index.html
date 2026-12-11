@@ -191,7 +191,7 @@
       <li>재생 중에는 위쪽에 <b>화면 꺼짐 방지 켜짐</b>이 떠야 합니다. 구형 폰은 이 기능이 없어서 화면이 꺼질 수 있습니다. 그때는 위 두 가지 설정으로 막아 주세요.</li>
       <li>소리는 폰의 <b>미디어 음량</b>을 올려야 커집니다. 무음 모드·진동 모드도 확인하세요.</li>
       <li>브라우저 메뉴에서 <b>홈 화면에 추가</b>를 하면 다음부터 한 번에 열립니다.</li>
-      <li>멘트가 바뀌었으면 오른쪽 위 ⟳ 를 누르세요. 아침·점심·저녁에 자동으로도 새로 고칩니다.</li>
+      <li>멘트가 바뀌었으면 오른쪽 위 ⟳ 를 누르세요. 시트에 적어 둔 최신 멘트를 바로 받아오고, 새로 켠 품목은 그 자리에서 음성을 만들어 읽습니다. 아침·점심·저녁에 자동으로도 새로 고칩니다.</li>
     </ul>
   </details>
 
@@ -214,7 +214,9 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  var data = null;              // playlist.json
+  var data = null;              // playlist.json (또는 /api/sheet 응답)
+  // 실시간 시트 API — Vercel 에 올린 같은 플레이어. 깃허브 페이지에서 열면 그쪽 주소로 부른다.
+  var API_BASE = (location.hostname.indexOf("vercel.app") >= 0) ? "" : "https://jeil-broadcast.vercel.app";
   var player = $("player");
   var keepalive = $("keepalive");
   var playing = false;
@@ -289,6 +291,30 @@
       $("meta").textContent = "불러오기 실패 (" + (e && e.message ? e.message : e) + ")";
       $("pillAudio").textContent = "멘트 없음";
       $("pillAudio").className = "pill warn";
+    });
+  }
+
+  function applyData(j, msg) {
+    if (!j || !j.items || !j.items.length) throw new Error("시트에 켜진 품목이 없습니다");
+    data = j;
+    window.__jbVersion = j.version;
+    renderMeta();
+    renderVoices();
+    renderItems();
+    pickReady();
+    if (idx >= activeItems().length) idx = 0;
+    setSub(playing ? "방송 중입니다." : "목소리와 간격을 고른 뒤 시작하세요.");
+    if (msg) toast(msg + " (" + activeItems().length + "개 품목)");
+  }
+
+  // ⟳ — 구글 시트 최신 내용을 받아 바로 갈아 끼운다. 실패하면 준비된 playlist.json 으로 되돌아간다.
+  function loadSheet() {
+    setSub("시트에서 최신 멘트를 받는 중…");
+    getJSON(API_BASE + "/api/sheet?t=" + new Date().getTime(), function (j) {
+      applyData(j, "시트 최신 내용 반영 완료");
+    }, function (e) {
+      toast("시트를 못 받았습니다 — 준비된 멘트로 다시 불러옵니다");
+      loadData(true);
     });
   }
 
@@ -874,8 +900,8 @@
   $("tabRec").onclick = function () { showTab("rec"); };
 
   $("btnReload").onclick = function () {
-    toast("오늘 멘트를 새로 받습니다.");
-    loadData(true);
+    toast("시트에서 최신 멘트를 받습니다…");
+    loadSheet();
   };
 
   $("fileInput").onchange = function (e) {
