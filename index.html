@@ -298,6 +298,7 @@
     if (!j || !j.items || !j.items.length) throw new Error("시트에 켜진 품목이 없습니다");
     data = j;
     window.__jbVersion = j.version;
+    if (voice === "random" && lapCandidates().indexOf(lapVoice) < 0) startLap("");
     renderMeta();
     renderVoices();
     renderItems();
@@ -340,11 +341,43 @@
     return (data && data.randomVoice && data.randomVoice.id) || "";
   }
 
+  // 랜덤 모드: 한 바퀴(여는 말 → 품목 전체)는 성우 한 명으로 통일하고,
+  // 마지막 품목이 끝나 1번으로 돌아와 새 바퀴를 시작할 때 직전과 다른 성우를 새로 뽑는다.
+  var lapVoice = "";
+
+  function lapCandidates(exclude) {
+    var items = activeItems();
+    if (!items.length) return [];
+    var ids = null;
+    items.forEach(function (it) {
+      var vs = itemVoices(it);
+      ids = (ids === null) ? vs : ids.filter(function (v) { return vs.indexOf(v) >= 0; });
+    });
+    ids = ids || [];
+    if (!ids.length) {
+      // 모든 품목에 음성이 있는 성우가 없으면, 하나라도 음성이 있는 성우 중에서 고른다.
+      var any = {};
+      items.forEach(function (it) { itemVoices(it).forEach(function (v) { any[v] = true; }); });
+      ids = Object.keys(any);
+    }
+    var pool = ids.filter(function (v) { return v !== (exclude || ""); });
+    return pool.length ? pool : ids;
+  }
+
+  function pickLapVoice(exclude) {
+    var pool = lapCandidates(exclude);
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : "";
+  }
+
+  function startLap(exclude) { lapVoice = pickLapVoice(exclude); }
+
   function pickSrc(it) {
     var avail = itemVoices(it);
     if (!avail.length) return null;
     if (voice !== "random" && it.audio[voice]) return { src: it.audio[voice], v: voice };
-    // 랜덤 = 오늘 그 시간대 목소리 1명으로 전 트랙 통일(트랙마다 섞지 않는다)
+    // 랜덤 = 이번 바퀴 성우 한 명으로 전 트랙 통일(트랙마다 섞지 않는다)
+    if (!lapVoice) startLap("");
+    if (lapVoice && it.audio[lapVoice]) return { src: it.audio[lapVoice], v: lapVoice };
     var rv = randomVoiceId();
     if (rv && it.audio[rv]) return { src: it.audio[rv], v: rv };
     var pick = avail.slice().sort()[0];
@@ -377,8 +410,12 @@
       b.className = "chip" + (voice === v.id ? " on" : "");
       var label = v.label;
       if (v.id === "random") {
-        var rvName = (data && data.randomVoice && data.randomVoice.name) || "";
+      if (v.id === "random") {
+        var lapName = voiceLabel(lapVoice);
+        if (!lapName || lapName === lapVoice) lapName = "";
+        var rvName = lapName || ((data && data.randomVoice && data.randomVoice.name) || "");
         label = "🎲 랜덤(자동)" + (rvName ? " · " + rvName : "");
+      }
       }
       else label = "🎤 " + v.label;
       b.innerHTML = label + "<small>" + (v.ready || 0) + "/" + (v.total || total) + " 준비</small>";
@@ -386,6 +423,7 @@
       b.onclick = function () {
         voice = v.id;
         LS.set("jb.voice", voice);
+        if (voice === "random") startLap("");
         renderVoices();
         toast(v.id === "random" ? "🎲 랜덤 모드로 바꿨어요" : "🎤 " + v.label + " 선택됨");
         if (playing && mode === "broadcast") {
@@ -663,6 +701,8 @@
     if (!items.length) { stopAll(); return; }
     if (idx >= items.length) {
       if (!loopOn) { stopAll(); setSub("한 바퀴 다 돌았습니다."); return; }
+      // 새 바퀴 시작 — 랜덤 모드면 직전과 다른 성우로
+      if (voice === "random") { startLap(lapVoice); renderVoices(); }
       idx = 0;
     }
     var it = items[idx];
