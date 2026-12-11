@@ -54,6 +54,9 @@
   .chips.cols2 .chip { flex: 1 1 46%; min-width: 120px; }
   .chips.cols4 { flex-wrap: nowrap; gap: 6px; }
   .chips.cols4 .chip { flex: 1 1 0; min-width: 0; padding: 8px 2px; font-size: 13.5px; white-space: nowrap; }
+  .chips.cols5 { flex-wrap: nowrap; gap: 5px; }
+  .chips.cols5 .chip { flex: 1 1 0; min-width: 0; padding: 8px 2px; font-size: 12.5px; white-space: nowrap; }
+  .periodline { font-size: 12px; color: #9c8c7f; margin: 12px 0 6px; }
   .chip {
     flex: 1 1 auto; min-width: 84px; min-height: 52px; padding: 8px 6px;
     border-radius: 12px; border: 2px solid #45372e; background: #241d19; color: #f0e6dd;
@@ -153,6 +156,8 @@
     <h2>재생 간격 · 반복</h2>
     <div class="chips cols4" id="gaps"></div>
     <div class="chips cols2" id="loops" style="margin-top:8px"></div>
+    <div class="periodline">방송 주기 — 한 바퀴를 몇 분마다 시작할지</div>
+    <div class="chips cols5" id="periods"></div>
   </div>
 
   <button class="mainbtn" id="btnMain">▶ 전체 방송 시작</button>
@@ -235,6 +240,12 @@
   var voice = LS.get("jb.voice", "random");
   var gapSec = parseInt(LS.get("jb.gap2", "1"), 10);
   if (isNaN(gapSec)) gapSec = 1;
+  // 방송 주기(분): 0 = 계속(끝나면 바로 다음 바퀴)
+  var PERIODS = [[0, "계속"], [5, "5분마다"], [10, "10분마다"], [15, "15분마다"], [30, "30분마다"]];
+  var periodMin = parseInt(LS.get("jb.period", "0"), 10);
+  if (isNaN(periodMin) || !PERIODS.some(function (p) { return p[0] === periodMin; })) periodMin = 0;
+  var roundStartMs = 0;   // 이번 바퀴를 시작한 시각
+  var waitTimer = null;   // 다음 바퀴까지 대기 카운트다운
   var loopOn = LS.get("jb.loop", "1") === "1";
   var skipped = {};
   try { skipped = JSON.parse(LS.get("jb.skip", "{}") || "{}") || {}; } catch (e) { skipped = {}; }
@@ -461,6 +472,60 @@
     });
   }
 
+  function renderPeriods() {
+    var box = $("periods");
+    box.innerHTML = "";
+    PERIODS.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (periodMin === o[0] ? " on" : "");
+      b.textContent = o[1];
+      b.onclick = function () {
+        periodMin = o[0];
+        LS.set("jb.period", String(periodMin));
+        renderPeriods();
+        toast(periodMin ? "방송 주기 · " + periodMin + "분마다" : "방송 주기 · 계속(끝나면 바로)");
+        onPeriodChanged();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+
+  // 다음 바퀴 시작 (랜덤 모드면 직전과 다른 성우로)
+  function startNextRound() {
+    if (waitTimer) { clearInterval(waitTimer); waitTimer = null; }
+    if (voice === "random") { startLap(lapVoice); renderVoices(); }
+    idx = 0;
+    playCurrent();
+  }
+
+  // 다음 바퀴까지 대기 — 1초마다 남은 시간을 상태줄에 보여 준다
+  function waitForNextRound(at) {
+    if (waitTimer) { clearInterval(waitTimer); waitTimer = null; }
+    var paint = function () {
+      var left = Math.max(0, Math.ceil((at - Date.now()) / 1000));
+      setSub("다음 방송까지 <span class='countdown'>" + Math.floor(left / 60) + ":" + two(left % 60) +
+        "</span> 대기 중 (유튜브 뮤직 등 배경음악 시간)");
+    };
+    paint();
+    waitTimer = setInterval(function () {
+      if (!playing) { clearInterval(waitTimer); waitTimer = null; return; }
+      if (Date.now() >= at) { clearInterval(waitTimer); waitTimer = null; startNextRound(); return; }
+      paint();
+    }, 1000);
+  }
+
+  // 대기 중에 주기를 바꿔도 바로 반영된다.
+  function onPeriodChanged() {
+    if (!waitTimer) return;
+    var at = roundStartMs + periodMin * 60000;
+    clearInterval(waitTimer); waitTimer = null;
+    if (!periodMin || Date.now() >= at) startNextRound();
+    else waitForNextRound(at);
+  }
+
   function renderItems() {
     var box = $("items");
     box.innerHTML = "";
@@ -601,6 +666,7 @@
   function clearTimers() {
     if (gapTimer) { clearTimeout(gapTimer); gapTimer = null; }
     if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    if (waitTimer) { clearInterval(waitTimer); waitTimer = null; }
   }
 
   function stopAll(quiet) {
@@ -701,10 +767,15 @@
     if (!items.length) { stopAll(); return; }
     if (idx >= items.length) {
       if (!loopOn) { stopAll(); setSub("한 바퀴 다 돌았습니다."); return; }
+      if (periodMin > 0) {
+        var at = (roundStartMs || Date.now()) + periodMin * 60000;
+        if (at > Date.now() + 800) { waitForNextRound(at); return; }
+      }
       // 새 바퀴 시작 — 랜덤 모드면 직전과 다른 성우로
       if (voice === "random") { startLap(lapVoice); renderVoices(); }
       idx = 0;
     }
+    if (idx === 0) roundStartMs = Date.now();   // 바퀴 시작 시각(방송 주기 기준)
     var it = items[idx];
     var sel = skipped[it.name] ? null : pickSrc(it);
     if (!sel) {
@@ -978,6 +1049,7 @@
   /* ---------------------------------------------------------------- 시작 */
   renderGaps();
   renderLoops();
+  renderPeriods();
   setWakePill(null);
   loadRecs();
   loadData(false);
