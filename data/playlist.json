@@ -1,27 +1,27 @@
 {
- "version": "ef8e3b7dfd78",
- "date": "2026-12-11",
- "weekday": "금",
+ "version": "27c35ec35b90",
+ "date": "2027-01-02",
+ "weekday": "토",
  "timeSlot": "저녁 장보기",
  "season": "겨울",
- "term": "대설",
- "weather": "흐림",
- "mood": "금·토 · 마감 타임 · 주말 장보기",
+ "term": "소한",
+ "weather": "눈/한파",
+ "mood": "금·토 · 마감 타임 · 국물·구이 데이",
  "conditions": {
-  "date": "2026-12-11",
-  "weekday": "금",
+  "date": "2027-01-02",
+  "weekday": "토",
   "dayType": "금·토",
-  "weather": "흐림",
+  "weather": "눈/한파",
   "timeSlot": "저녁 장보기",
-  "mood": "금·토 · 마감 타임 · 주말 장보기",
+  "mood": "금·토 · 마감 타임 · 국물·구이 데이",
   "season": "겨울",
-  "term": "대설"
+  "term": "소한"
  },
- "generatedAt": "12월 11일 18:32",
- "generatedAtISO": "2026-12-11T18:32:05+0900",
+ "generatedAt": "01월 02일 18:08",
+ "generatedAtISO": "2027-01-02T18:08:42+0900",
  "randomVoice": {
-  "id": "Cm89zxZzEGaMu7ajYw2K",
-  "name": "유진",
+  "id": "M0glFuuemBDoLghG62l7",
+  "name": "Jubal",
   "slot": "저녁 장보기"
  },
  "voices": [
@@ -66,80 +66,122 @@
    "price600": 0,
    "sale": false,
    "sale600": 0,
-   "text": "오늘 장 마감 전이네요. 금요일이라 한 주 고생 많으셨습니다. 공릉도깨비시장 제일축산입니다.",
+   "text": "늦게까지 문 열어 두었습니다. 새해 초 무렵이라 겨울 날씨 그대로입니다. 공릉도깨비시장 제일축산입니다.",
    "textSource": "M",
    "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_ab5ad966bc04c0a20fea4fcfbbf31c95.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_7116de6161a93ddbcea9d3af6caa237e.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_3d47622491b1bc352fe3bd08b321c040.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_b1d0805f906243b30fe4f67902736bee.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_37dc20f49347361c0c8b436b2221d27a.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_3abc898a9de5b32b04f16b113e9ae2d7.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_1a1422be56259cd7547546918e275ee9.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_555e55bdf2f4a7779924229933287cc3.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_60bf61f568145f123c7bd5ac619133dc.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_3606aa9ba1e5e5acc64920f4fb1428a1.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
    "name": "국내산 생삼겹살",
    "category": "가성비·냉삼",
    "readUnit": "1근만",
-   "price100": 2800,
-   "price600": 16800,
-   "sale": false,
-   "sale600": 0,
-   "text": "국내산 한돈 생삼겹살, 한 근에 16,800원입니다. 아침에 작업한 고기라 지방과 살코기 비율이 좋습니다",
+   "price100": 2650,
+   "price600": 15900,
+   "sale": true,
+   "sale600": 15900,
+   "text": "국내산 한돈 생삼겹살, 세일하고 있습니다. 도깨비시장 최저가 생삼겹살 한 근에 15,900원입니다.",
    "textSource": "R",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_e7e400b24d9dd017734476d0e9693c9f.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_6a7664e759011e5449daf10f2f1e2d0d.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_ab54494093d004e0989d7242583c1604.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_5a721f2922b7bfb6756f499db2e40521.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_28bf4fba9aa0034a3be21f29f027b826.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_2cd067446266374bfbfd5ee10601772c.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_e8c1b9b13e93823857a191031bd5d8e8.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_53fe64076d114baf35df2484e878144a.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_07d851a23f8e58c5ca2146aa6229bfb5.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_1a49c0a16b0ec3b8df0bca2509a55146.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
    "name": "국내산 한돈 목살",
    "category": "구이·수육",
    "readUnit": "1근만",
-   "price100": 2630,
-   "price600": 15800,
-   "sale": false,
-   "sale600": 0,
-   "text": "국내산 한돈 목살, 한 근에 15,800원입니다. 지방이 적고 부드러워 구이, 수육, 찜요리등 다양한 요리에 잘 어울립니다",
+   "price100": 2600,
+   "price600": 15600,
+   "sale": true,
+   "sale600": 15600,
+   "text": "국내산 한돈 목살, 한 근에 15,600원 세일입니다. 지방이 적고 부드러워 구이, 수육, 찜요리등 다양한 요리에 잘 어울립니다",
    "textSource": "R",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_a408dfb8fa1b82876bfc996bbc3a26bd.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_f7f63e174e3eab32695c919f2593a580.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_3c893a1b70b70b00e9fafe778b0caaa5.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_0014e11a81dbf8af222f1d3c87fdeefd.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_76d101ff3cd1bfbadce1fe8d167f4d35.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_ff2c9703a5f57186aae107c163ab8ff3.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_a05af7c23745a8ff6543df9d92c6e82f.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_098fa49e89832a510228c8093e4ce8f1.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_fddca4084a1f7a488807cebd6980ae23.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_8ebdc661719c933288300e83c4bc2f6a.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
    "name": "국내산 한돈 등갈비",
    "category": "구이·찜",
    "readUnit": "1근만",
-   "price100": 2630,
-   "price600": 15800,
-   "sale": false,
-   "sale600": 0,
-   "text": "국내산 한돈 등갈비, 한 근에 15,800원입니다. 뼈에 붙은 살이 두툼해 구이나 찜으로 좋습니다.",
-   "textSource": "Q",
-   "edited": false,
+   "price100": 2480,
+   "price600": 14900,
+   "sale": true,
+   "sale600": 14900,
+   "text": "국내산 한돈 등갈비, 한 근에 14,900원입니다. 뼈에 붙은 살이 두툼해 구이나 찜으로 좋습니다.",
+   "textSource": "R",
+   "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d016a9ebf8007b20a550c91998115113.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_1b7999c4b765fca6d04ce8a0d362c379.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_1c5f3fae7af8609af6dec75e38f3bc7f.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_648e0e18843eb5daca1ddbee0223aaab.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_4c0d2ed51fd875cff0e6e2f282bc91b1.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_49756a7b95a3392387dd288771c3ab00.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_e55024268fbf974cbd10b3846156cb90.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_5454d5fb33f2f808037635e69f720ae5.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_57309f9dc8ebf901a0f9c2ff227a38d7.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_b9774ed9fdbb75070ee28f4a3eb0b65c.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 한돈 앞다리살",
+   "category": "찌개·제육",
+   "readUnit": "1근만",
+   "price100": 1530,
+   "price600": 9200,
+   "sale": true,
+   "sale600": 9200,
+   "text": "국내산 한돈 앞다리살, 한 근에 9,200원 세일입니다. 앞다리 부위라 결이 고르고 어느 요리에도 잘맞습니다",
+   "textSource": "R",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_1294f07057fb5cc2e81f2c477cdad1d3.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_1727545fd41011333ddbd12db60e6c63.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_3cdf8a67a08fe119a56cfb3ffb45c300.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_81c4cc70f32d1cc8a62ab26b5dd2d37d.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_ce2fb247cef5efc9670625d45220b539.mp3"
+   },
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 한돈 대패 꽃목살",
+   "category": "찌개·제육",
+   "readUnit": "1근만",
+   "price100": 2600,
+   "price600": 15600,
+   "sale": true,
+   "sale600": 15600,
+   "text": "국내산 한돈 대패 꽃목살도 세일입니다., 한 근에 15,600원 지방적고 부드러운 목살을 얇게 썰어 쉽게 구워 편하게 드실수 있습니다.",
+   "textSource": "R",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_b91da4eda5bffabdbe628e57d69a767b.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_9f0408d2cb111578fe952e41501bbd6d.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_d8abe529f90c8ff7252d1155cbe4018e.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_3713fa522d94b090cc12e38d9e580806.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_606ea8d8fed8ea9136314f1f0bbf3df1.mp3"
+   },
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -160,7 +202,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_e91752b0f99507b94e96f648e73385ce.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_613963670801478ed9ae7732620caf7e.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -181,49 +223,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_d9ae4818ffaed4bc804bac3c3fdd883b.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_ccf25b5bcc9f0d4d19799658e9545065.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
-  },
-  {
-   "kind": "item",
-   "name": "국내산 한돈 앞다리살",
-   "category": "찌개·제육",
-   "readUnit": "1근만",
-   "price100": 1570,
-   "price600": 9400,
-   "sale": false,
-   "sale600": 0,
-   "text": "국내산 한돈 앞다리살, 한 근에 9,400원입니다. 앞다리 부위라 결이 고르고 볶아도 부드럽습니다.",
-   "textSource": "Q",
-   "edited": false,
-   "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_87716173f11bc597d7df5f43ca88cc1e.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_2465f7d8abe475ceb74f68db71d72b84.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_93d6d971e9212660eb29392351e87922.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_fd7b31ee26f5efc84baca9c53be76dd5.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_fb12b8b17ffe98cc7b6a8b5b4d8b11b6.mp3"
-   },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
-  },
-  {
-   "kind": "item",
-   "name": "국내산 한돈 대패 꽃목살",
-   "category": "찌개·제육",
-   "readUnit": "1근만",
-   "price100": 2630,
-   "price600": 15800,
-   "sale": false,
-   "sale600": 0,
-   "text": "국내산 한돈 대패 꽃목살, 한 근에 15,800원입니다. 지방적고 부드러운 목살을 얇게 썰어 쉽게 구워 편하게 드실수 있습니다.",
-   "textSource": "R",
-   "edited": true,
-   "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_32f4643df85644d22ec2174c539cc122.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_90c61092df25df869039460a0f8e714c.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_6e37afecb816f58da44b8d10bca3474a.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_7e6966b16228e9a6bd1edf40eec0f5cf.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_d245e6e9773f9e731b9de7f45e6f6f58.mp3"
-   },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -244,7 +244,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_a9d58b95b4ba6a6ae5d5e49f4d0ecdcd.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_0d6141a4f4d6df5cf30fd8cb08c64de8.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -265,7 +265,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_26ebd2613c45683608ba13c4ac3ef8e9.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_67465751a3c2dd72d5876c08afe387f1.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "bridge",
@@ -276,17 +276,17 @@
    "price600": 0,
    "sale": false,
    "sale600": 0,
-   "text": "이제부터는 소고기입니다. 소고기 부위 안내드립니다.",
+   "text": "이제 소고기 차례입니다. 부위별로 하나씩 안내드립니다.",
    "textSource": "M",
    "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_b53dc6a2f83dfb038d09766da55e1f3e.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_cd33f4d0e0f7816147e53f8466ce66bc.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_23d0d0f216d5b874374d3b1b949789d4.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_28a0a921698ede3d265ae5d330f8534b.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_6fd3d1427c545196f080b3b982bfbb3d.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_0797f6345a4e15f7256630224190d625.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_f168d0b26f54b0a476e43cc922042b78.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_8ac6f0f7c9862774c5d546e60d1585a3.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_c2cee67617d639a7062510c1f9637b87.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_41b0826f2db27b87a9e3dfb73eb999f4.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -307,7 +307,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_e46e40d417142c99652b219af0990c88.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_e5e35fb958149801cbc92c8a6a324c5c.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -328,7 +328,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_6416b738326579fa480256f26be4f89e.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_ba2a4c213ea265b8986e7b7ddd827e4e.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -349,7 +349,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_21b2a9fa19e8fd22216c77d15a71eeb6.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_6138c187cd5af04a34d734abe5a8ac60.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -370,7 +370,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_24d3b000558b0f76838c3cbd3bbad079.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_b133b10fcf6427321c0df3427705e264.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -391,7 +391,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_ab8a656cb826498da535140727942841.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_d7fbec27afd59ee1d988293ac2b37ca7.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -412,7 +412,7 @@
     "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_97cb41dd9047820ac1495775dbed4408.mp3",
     "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_92269f09b964d423823f904e2468855b.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   },
   {
    "kind": "item",
@@ -423,17 +423,17 @@
    "price600": 19800,
    "sale": false,
    "sale600": 0,
-   "text": "국내산 소불고기 한근에 19,800원입니다. 얇게 썰어 부드럽고 양념에 잘어울립니다.",
-   "textSource": "R",
-   "edited": true,
+   "text": "국내산 소불고기, 한 근에 19,800원입니다. 얇게 썰어 부드럽고 양념에 잘 어울립니다.",
+   "textSource": "Q",
+   "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_6cb863fe315c96dc11c98824eca07027.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_e576b83f9eb88acafee0c69092022625.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_82bafd56619189baaea731d1bdd8702d.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_01d2edceef3c1c61d78778b3210979ad.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_3165d42bfd68065b72ff0a3cfd77e005.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_05b9f465b6ce34a9d2192e628a6b870e.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_54d10b93c3ba1df7585013ec575d5dd1.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_7aac0efb684ca7c3a08bfba3dad4a70d.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_bc34666a2efa261c434093099dabb1d4.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_aed686074b7317e9a5f99becc78f634b.mp3"
    },
-   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+   "defaultVoice": "M0glFuuemBDoLghG62l7"
   }
  ]
 }
