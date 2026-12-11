@@ -1,0 +1,22 @@
+{
+  "name": "제일축산 방송",
+<<<<<<< HEAD
+  "short_name": "제일축산",
+=======
+  "short_name": "제일축산 방송",
+>>>>>>> 4ca4a8e (제일축산 방송 플레이어 자동 동기화 2026-12-11 12:23)
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141110",
+  "theme_color": "#141110",
+  "icons": [
+<<<<<<< HEAD
+=======
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+>>>>>>> 4ca4a8e (제일축산 방송 플레이어 자동 동기화 2026-12-11 12:23)
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

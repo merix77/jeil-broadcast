@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#141110">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>제일축산 방송</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #141110; color: #f7f2ec; }
+  body {
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 17px; line-height: 1.5;
+    padding: 0 0 28px 0;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 12px; }
+
+  /* ---------- 상단 ---------- */
+  header { position: sticky; top: 0; z-index: 20; background: #1c1714; border-bottom: 2px solid #3a2f28; padding: 10px 12px 8px; }
+  .hrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand span { color: #ff7a45; }
+  .meta { font-size: 13px; color: #b9aaa0; margin-top: 2px; }
+  .iconbtn {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px;
+    background: #2a221d; border: 1px solid #4a3a30; color: #f7f2ec;
+    font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  .iconbtn:active { background: #3a2c24; }
+
+  /* ---------- 큰 재생 버튼 ---------- */
+  .mainbtn {
+    display: block; width: 100%; margin: 14px 0 6px; padding: 20px 10px;
+    font-size: 26px; font-weight: 800; letter-spacing: -0.5px;
+    border: 0; border-radius: 18px; cursor: pointer; color: #fff;
+    background: #d94f1e; box-shadow: 0 3px 0 #8c2f0d;
+  }
+  .mainbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8c2f0d; }
+  .mainbtn.playing { background: #b3261e; box-shadow: 0 3px 0 #6d150f; }
+  .substatus { text-align: center; font-size: 15px; color: #d8c9bd; min-height: 22px; margin-bottom: 10px; }
+  .countdown { color: #ffc45e; font-weight: 700; }
+
+  /* ---------- 설정 ---------- */
+  .card { background: #1e1915; border: 1px solid #382d26; border-radius: 14px; padding: 12px 12px 14px; margin: 10px 0; }
+  .card h2 { margin: 0 0 10px; font-size: 15px; color: #c9b6a8; font-weight: 700; letter-spacing: 0.2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips.cols2 .chip { flex: 1 1 46%; min-width: 120px; }
+  .chips.cols4 { flex-wrap: nowrap; gap: 6px; }
+  .chips.cols4 .chip { flex: 1 1 0; min-width: 0; padding: 8px 2px; font-size: 13.5px; white-space: nowrap; }
+  .chip {
+    flex: 1 1 auto; min-width: 84px; min-height: 52px; padding: 8px 6px;
+    border-radius: 12px; border: 2px solid #45372e; background: #241d19; color: #f0e6dd;
+    font-size: 16px; font-weight: 700; cursor: pointer; text-align: center; line-height: 1.25;
+  }
+  .chip small { display: block; font-size: 11px; font-weight: 500; color: #a89789; margin-top: 2px; }
+  .chip.on { border-color: #ff7a45; background: #40241a; color: #fff; }
+  .chip.on small { color: #ffb48c; }
+  .chip:disabled { opacity: 0.4; }
+
+  /* ---------- 탭 ---------- */
+  .tabs { display: flex; gap: 8px; margin: 14px 0 4px; }
+  .tab {
+    flex: 1; min-height: 54px; border-radius: 12px 12px 0 0; border: 1px solid #382d26;
+    border-bottom: 0; background: #1a1512; color: #b7a79b; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .tab.on { background: #241d18; color: #fff; border-color: #6a4c3a; }
+
+  /* ---------- 품목 카드 ---------- */
+  .item { background: #211b17; border: 1px solid #3a2f27; border-radius: 14px; padding: 12px; margin: 10px 0; }
+  .item.now { border-color: #ff7a45; background: #2b201a; box-shadow: 0 0 0 2px rgba(255,122,69,0.25); }
+  .item.off { opacity: 0.48; }
+  .iactions { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .skipbtn {
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+    border: 1px solid #3f6d4a; background: #1c3322; color: #8ee0a3;
+  }
+  .skipbtn.off { border-color: #5c3a32; background: #2b1a17; color: #c79a90; }
+  .ihead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .iname { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  .iprice { font-size: 15px; color: #ffcf9b; margin-top: 3px; font-weight: 700; }
+  .ibadges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge { font-size: 12px; padding: 2px 7px; border-radius: 999px; background: #3a2c22; color: #ffb48c; border: 1px solid #5c4030; }
+  .badge.edit { background: #33291a; color: #ffd479; border-color: #6b5426; }
+  .badge.sale { background: #3c1d1a; color: #ff8f7a; border-color: #6d2c22; }
+  .playbtn {
+    flex: 0 0 auto; width: 62px; height: 62px; border-radius: 50%; border: 0;
+    background: #d94f1e; color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 3px 0 #8c2f0d;
+  }
+  .playbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8c2f0d; }
+  .itext { margin-top: 10px; font-size: 16px; line-height: 1.62; color: #efe4da; white-space: pre-wrap; }
+  .itext.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .more { margin-top: 6px; background: none; border: 0; color: #ffb48c; font-size: 15px; font-weight: 700; padding: 6px 0; cursor: pointer; }
+  .voiceline { font-size: 12px; color: #9c8c7f; margin-top: 8px; }
+
+  /* ---------- 내 녹음 ---------- */
+  .recrow { display: flex; align-items: center; gap: 10px; padding: 10px; background: #211b17; border: 1px solid #3a2f27; border-radius: 12px; margin: 8px 0; }
+  .recrow.on { border-color: #ff7a45; }
+  .recname { flex: 1 1 auto; font-size: 16px; font-weight: 700; word-break: break-all; }
+  .recname small { display: block; color: #9c8c7f; font-weight: 500; font-size: 12px; }
+  .minibtn { flex: 0 0 auto; min-width: 46px; height: 46px; border-radius: 10px; border: 1px solid #4a3a30; background: #2a221d; color: #f7f2ec; font-size: 18px; cursor: pointer; }
+  .minibtn.danger { color: #ff9d8a; }
+  .bigpick {
+    display: block; width: 100%; padding: 16px; border-radius: 14px; border: 2px dashed #6a4c3a;
+    background: #241d18; color: #ffd0b6; font-size: 17px; font-weight: 800; text-align: center; cursor: pointer;
+  }
+  input[type=file] { position: absolute; left: -9999px; }
+  .empty { color: #a08f82; font-size: 15px; padding: 14px 4px; text-align: center; }
+
+  /* ---------- 상태/안내 ---------- */
+  .statusbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  .pill { font-size: 13px; padding: 6px 10px; border-radius: 999px; background: #241d18; border: 1px solid #40332a; color: #cbb9ab; }
+  .pill.good { color: #9be3a4; border-color: #2f5136; background: #1a2a1d; }
+  .pill.warn { color: #ffcf9b; border-color: #6a4c2a; background: #2a2014; }
+  details { margin: 12px 0; background: #1a1512; border: 1px solid #332a24; border-radius: 12px; padding: 10px 12px; }
+  summary { font-size: 15px; font-weight: 700; color: #cbb9ab; cursor: pointer; }
+  details ul { margin: 8px 0 0; padding-left: 20px; color: #c3b1a3; font-size: 14px; line-height: 1.7; }
+  .foot { text-align: center; color: #7d6e63; font-size: 12px; margin-top: 16px; line-height: 1.7; }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #2b201a; color: #fff; border: 1px solid #6a4c3a; border-radius: 12px;
+    padding: 12px 16px; font-size: 15px; max-width: 90%; z-index: 50; display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div>
+      <div class="brand">제일축산 <span>방송</span></div>
+      <div class="meta" id="meta">불러오는 중…</div>
+    </div>
+    <button class="iconbtn" id="btnReload" title="오늘 멘트 새로고침">⟳</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>목소리</h2>
+    <div class="chips cols2" id="voices"></div>
+  </div>
+
+  <div class="card">
+    <h2>재생 간격 · 반복</h2>
+    <div class="chips cols4" id="gaps"></div>
+    <div class="chips cols2" id="loops" style="margin-top:8px"></div>
+  </div>
+
+  <button class="mainbtn" id="btnMain">▶ 전체 방송 시작</button>
+  <div class="substatus" id="sub">목소리와 간격을 고른 뒤 시작하세요.</div>
+
+  <div class="tabs">
+    <button class="tab on" id="tabToday">오늘 멘트</button>
+    <button class="tab" id="tabRec">내 녹음</button>
+  </div>
+
+  <section id="paneToday">
+    <div id="items"></div>
+  </section>
+
+  <section id="paneRec" class="hidden">
+    <div class="card">
+      <h2>폰에 있는 녹음 파일</h2>
+      <label class="bigpick" for="fileInput">+ 녹음 파일 불러오기</label>
+      <input type="file" id="fileInput" accept="audio/*" multiple>
+      <div id="recs"></div>
+      <div class="empty" id="recEmpty">아직 불러온 녹음 파일이 없습니다.</div>
+      <button class="mainbtn" id="btnRec" style="margin-top:14px;font-size:22px;padding:16px">▶ 녹음 반복 재생</button>
+    </div>
+  </section>
+
+  <div class="statusbar">
+    <span class="pill" id="pillWake">화면 꺼짐 방지 확인 중</span>
+    <span class="pill" id="pillAudio">소리 준비 중</span>
+  </div>
+
+  <details>
+    <summary>화면이 꺼지거나 소리가 안 날 때</summary>
+    <ul>
+      <li>삼성 인터넷·크롬 설정에서 <b>화면 자동 꺼짐 시간</b>을 10분 이상으로 늘려 두세요.</li>
+      <li>폰 설정 → 배터리 → <b>절전/최적화 예외</b>에 브라우저를 넣으면 밤새 잘 돌아갑니다.</li>
+      <li>재생 중에는 위쪽에 <b>화면 꺼짐 방지 켜짐</b>이 떠야 합니다. 구형 폰은 이 기능이 없어서 화면이 꺼질 수 있습니다. 그때는 위 두 가지 설정으로 막아 주세요.</li>
+      <li>소리는 폰의 <b>미디어 음량</b>을 올려야 커집니다. 무음 모드·진동 모드도 확인하세요.</li>
+      <li>브라우저 메뉴에서 <b>홈 화면에 추가</b>를 하면 다음부터 한 번에 열립니다.</li>
+      <li>멘트가 바뀌었으면 오른쪽 위 ⟳ 를 누르세요. 아침·점심·저녁에 자동으로도 새로 고칩니다.</li>
+    </ul>
+  </details>
+
+  <div class="foot" id="foot">
+    제일축산 매장 방송 · 공릉도깨비시장
+  </div>
+</div>
+
+<audio id="player" preload="auto"></audio>
+<audio id="keepalive" src="silent.mp3" loop preload="auto"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  var data = null;              // playlist.json
+  var player = $("player");
+  var keepalive = $("keepalive");
+  var playing = false;
+  var mode = "broadcast";       // 지금 재생 중인 줄: broadcast | rec
+  var view = "today";           // 보고 있는 탭: today | rec
+  var idx = 0;
+  var gapTimer = null;
+  var tickTimer = null;
+  var gapLeft = 0;
+  var current = null;           // {type:'item'|'rec', key, name}
+  var wakeLock = null;
+  var recs = [];                // {id, name, blob, size, added, url}
+  var recIdx = 0;
+  var skipStreak = 0;
+
+  var voice = LS.get("jb.voice", "random");
+  var gapSec = parseInt(LS.get("jb.gap2", "1"), 10);
+  if (isNaN(gapSec)) gapSec = 1;
+  var loopOn = LS.get("jb.loop", "1") === "1";
+  var skipped = {};
+  try { skipped = JSON.parse(LS.get("jb.skip", "{}") || "{}") || {}; } catch (e) { skipped = {}; }
+
+  var GAPS = [[0, "0초(바로)"], [1, "1초"], [2, "2초"], [5, "5초"]];
+  // 예전에 저장한 간격(jb.gap 15/30/60초)은 무시하고 새 키(jb.gap2)를 쓴다.
+  if (!GAPS.some(function (g) { return g[0] === gapSec; })) gapSec = 1;
+
+  /* ---------------------------------------------------------------- util */
+  function won(n) { return (n || 0).toLocaleString("ko-KR"); }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._t);
+    t._t = setTimeout(function () { t.style.display = "none"; }, 2600);
+  }
+  function setSub(html) { $("sub").innerHTML = html; }
+
+  /* ---------------------------------------------------------------- playlist */
+  function getJSON(url, ok, fail) {
+    if (window.fetch) {
+      fetch(url, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(ok).catch(fail);
+      return;
+    }
+    try {
+      var x = new XMLHttpRequest();
+      x.open("GET", url, true);
+      x.onreadystatechange = function () {
+        if (x.readyState !== 4) return;
+        if (x.status >= 200 && x.status < 300) {
+          try { ok(JSON.parse(x.responseText)); } catch (e) { fail(e); }
+        } else { fail(new Error("HTTP " + x.status)); }
+      };
+      x.send();
+    } catch (e) { fail(e); }
+  }
+
+  function loadData(force) {
+    var url = "data/playlist.json?t=" + new Date().getTime();
+    setSub("오늘 멘트를 불러오는 중…");
+    getJSON(url, function (j) {
+      data = j;
+      window.__jbVersion = j.version;
+      renderMeta();
+      renderVoices();
+      renderItems();
+      pickReady();
+      setSub(playing ? "방송 중입니다." : "목소리와 간격을 고른 뒤 시작하세요.");
+    }, function (e) {
+      setSub("오늘 멘트를 못 불러왔습니다. ⟳ 를 눌러 주세요.");
+      $("meta").textContent = "불러오기 실패 (" + (e && e.message ? e.message : e) + ")";
+      $("pillAudio").textContent = "멘트 없음";
+      $("pillAudio").className = "pill warn";
+    });
+  }
+
+  function activeItems() {
+    return (data && data.items) ? data.items : [];
+  }
+
+  function voiceLabel(id) {
+    if (id === "random") return "랜덤(자동)";
+    var vs = (data && data.voices) || [];
+    for (var i = 0; i < vs.length; i++) if (vs[i].id === id) return vs[i].label;
+    return id;
+  }
+
+  function itemVoices(it) {
+    var out = [];
+    if (!it.audio) return out;
+    for (var k in it.audio) if (Object.prototype.hasOwnProperty.call(it.audio, k)) out.push(k);
+    return out;
+  }
+
+  function randomVoiceId() {
+    return (data && data.randomVoice && data.randomVoice.id) || "";
+  }
+
+  function pickSrc(it) {
+    var avail = itemVoices(it);
+    if (!avail.length) return null;
+    if (voice !== "random" && it.audio[voice]) return { src: it.audio[voice], v: voice };
+    // 랜덤 = 오늘 그 시간대 목소리 1명으로 전 트랙 통일(트랙마다 섞지 않는다)
+    var rv = randomVoiceId();
+    if (rv && it.audio[rv]) return { src: it.audio[rv], v: rv };
+    var pick = avail.slice().sort()[0];
+    return { src: it.audio[pick], v: pick };
+  }
+
+  function renderMeta() {
+    var c = (data && data.conditions) || {};
+    var bits = [];
+    if (c.date) bits.push(c.date + (c.weekday ? " (" + c.weekday + ")" : ""));
+    if (c.season) bits.push(c.season + (c.term ? " · " + c.term : ""));
+    if (c.timeSlot) bits.push(c.timeSlot);
+    if (c.weather) bits.push(c.weather);
+    $("meta").textContent = bits.join(" · ") || "오늘 멘트";
+    if (data && data.generatedAt) {
+      $("foot").textContent = "제일축산 매장 방송 · 공릉도깨비시장 · 오늘 멘트 준비 " + data.generatedAt;
+    }
+  }
+
+  function renderVoices() {
+    var box = $("voices");
+    box.innerHTML = "";
+    var total = activeItems().length;
+    var list = [{ id: "random", label: "🎲 랜덤(자동)", ready: total, total: total }];
+    var vs = (data && data.voices) || [];
+    for (var i = 0; i < vs.length; i++) list.push(vs[i]);
+    list.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (voice === v.id ? " on" : "");
+      var label = v.label;
+      if (v.id === "random") {
+        var rvName = (data && data.randomVoice && data.randomVoice.name) || "";
+        label = "🎲 랜덤(자동)" + (rvName ? " · " + rvName : "");
+      }
+      else label = "🎤 " + v.label;
+      b.innerHTML = label + "<small>" + (v.ready || 0) + "/" + (v.total || total) + " 준비</small>";
+      if (!v.ready) b.disabled = true;
+      b.onclick = function () {
+        voice = v.id;
+        LS.set("jb.voice", voice);
+        renderVoices();
+        toast(v.id === "random" ? "🎲 랜덤 모드로 바꿨어요" : "🎤 " + v.label + " 선택됨");
+        if (playing && mode === "broadcast") {
+          clearTimeout(gapTimer);
+          playCurrent();
+        }
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function renderGaps() {
+    var box = $("gaps");
+    box.innerHTML = "";
+    GAPS.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (gapSec === g[0] ? " on" : "");
+      b.textContent = g[1];
+      b.onclick = function () { gapSec = g[0]; LS.set("jb.gap2", String(gapSec)); renderGaps(); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderLoops() {
+    var box = $("loops");
+    box.innerHTML = "";
+    [[true, "🔁 계속 반복"], [false, "1회만"]].forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (loopOn === o[0] ? " on" : "");
+      b.textContent = o[1];
+      b.onclick = function () { loopOn = o[0]; LS.set("jb.loop", loopOn ? "1" : "0"); renderLoops(); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderItems() {
+    var box = $("items");
+    box.innerHTML = "";
+    var items = activeItems();
+    if (!items.length) {
+      box.innerHTML = '<div class="empty">오늘 사용여부 Y 인 품목이 없습니다.</div>';
+      return;
+    }
+    items.forEach(function (it, i) {
+      var isOff = !!skipped[it.name];
+      var card = document.createElement("div");
+      card.className = "item" + (isOff ? " off" : "");
+      card.setAttribute("data-i", String(i));
+
+      var head = document.createElement("div");
+      head.className = "ihead";
+
+      var left = document.createElement("div");
+      left.style.flex = "1 1 auto";
+      var nm = document.createElement("div");
+      nm.className = "iname";
+      nm.textContent = it.name;
+      var pr = document.createElement("div");
+      pr.className = "iprice";
+      var pp = [];
+      if (it.readUnit === "1팩만") {
+        if (it.price600) pp.push("1팩 " + won(it.price600) + "원");
+      } else {
+        if (it.price600) pp.push("1근 " + won(it.price600) + "원");
+        if (it.price100) pp.push("100g " + won(it.price100) + "원");
+      }
+      pr.textContent = pp.join("  ·  ");
+      left.appendChild(nm);
+      if (pp.length) left.appendChild(pr);
+
+      var badges = document.createElement("div");
+      badges.className = "ibadges";
+      if (it.sale) {
+        var sb = document.createElement("span");
+        sb.className = "badge sale";
+        sb.textContent = "세일";
+        badges.appendChild(sb);
+      }
+      if (it.textSource === "N" || it.edited) {
+        var eb = document.createElement("span");
+        eb.className = "badge edit";
+        eb.textContent = "사장님 수정";
+        badges.appendChild(eb);
+      }
+      var av = itemVoices(it).length;
+      var vb = document.createElement("span");
+      vb.className = "badge";
+      vb.textContent = av ? ("목소리 " + av + "개") : "음성 없음";
+      badges.appendChild(vb);
+      left.appendChild(badges);
+
+      var acts = document.createElement("div");
+      acts.className = "iactions";
+
+      var pb = document.createElement("button");
+      pb.className = "playbtn";
+      pb.type = "button";
+      pb.textContent = "▶";
+      pb.onclick = function () {
+        if (playing) stopAll(true);
+        playItemOnce(i);
+      };
+
+      var sk = document.createElement("button");
+      sk.className = "skipbtn" + (isOff ? " off" : "");
+      sk.type = "button";
+      sk.textContent = isOff ? "방송 OFF" : "방송 ON";
+      sk.onclick = function () {
+        if (skipped[it.name]) {
+          delete skipped[it.name];
+          toast(it.name + " 방송에 다시 넣었어요");
+        } else {
+          skipped[it.name] = true;
+          toast(it.name + " 방송에서 뺐어요");
+        }
+        try { LS.set("jb.skip", JSON.stringify(skipped)); } catch (e) {}
+        renderItems();
+      };
+
+      acts.appendChild(pb);
+      acts.appendChild(sk);
+      head.appendChild(left);
+      head.appendChild(acts);
+
+      var tx = document.createElement("div");
+      tx.className = "itext clamp";
+      tx.textContent = it.text || "";
+
+      card.appendChild(head);
+      card.appendChild(tx);
+
+      if ((it.text || "").length > 90) {
+        var more = document.createElement("button");
+        more.className = "more";
+        more.type = "button";
+        more.textContent = "멘트 전체 보기 ▾";
+        more.onclick = function () {
+          if (tx.className.indexOf("clamp") >= 0) {
+            tx.className = "itext";
+            more.textContent = "접기 ▴";
+          } else {
+            tx.className = "itext clamp";
+            more.textContent = "멘트 전체 보기 ▾";
+          }
+        };
+        card.appendChild(more);
+      }
+
+      box.appendChild(card);
+    });
+  }
+
+  function markNow(key) {
+    var cards = document.querySelectorAll("#items .item");
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].className = "item" + (String(cards[i].getAttribute("data-i")) === String(key) ? " now" : "");
+    }
+    var rows = document.querySelectorAll("#recs .recrow");
+    for (var j = 0; j < rows.length; j++) {
+      rows[j].className = "recrow" + (rows[j].getAttribute("data-id") === String(key) ? " on" : "");
+    }
+  }
+
+  /* ---------------------------------------------------------------- 재생 */
+  function setPlayingUI(on) {
+    playing = on;
+    var b = $("btnMain");
+    if (on) b.textContent = "⏹ 정지";
+    else b.textContent = view === "rec" ? "▶ 녹음 반복 재생" : "▶ 전체 방송 시작";
+    b.className = "mainbtn" + (on ? " playing" : "");
+  }
+
+  function clearTimers() {
+    if (gapTimer) { clearTimeout(gapTimer); gapTimer = null; }
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+  }
+
+  function stopAll(quiet) {
+    clearTimers();
+    playing = false;
+    try { player.pause(); } catch (e) {}
+    player.onended = null;
+    player.removeAttribute("src");
+    try { player.load(); } catch (e) {}
+    try { keepalive.pause(); } catch (e) {}
+    setPlayingUI(false);
+    markNow(null);
+    current = null;
+    releaseWake();
+    if (navigator.mediaSession && navigator.mediaSession.metadata) {
+      try { navigator.mediaSession.metadata = null; } catch (e) {}
+    }
+    if (!quiet) setSub("멈췄습니다.");
+    else setSub("멈췄습니다. 다시 시작하려면 위 버튼을 누르세요.");
+  }
+
+  function keepAwake() {
+    if (!navigator.wakeLock || !navigator.wakeLock.request) { setWakePill(false); return; }
+    try {
+      navigator.wakeLock.request("screen").then(function (l) {
+        wakeLock = l;
+        setWakePill(true);
+        l.addEventListener("release", function () { wakeLock = null; if (playing) setWakePill(false); });
+      }).catch(function () { setWakePill(false); });
+    } catch (e) { setWakePill(false); }
+  }
+
+  function releaseWake() {
+    if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+    setWakePill(null);
+  }
+
+  function setWakePill(on) {
+    var p = $("pillWake");
+    if (on === true) {
+      p.textContent = "화면 꺼짐 방지 켜짐";
+      p.className = "pill good";
+    } else if (on === false) {
+      p.textContent = navigator.wakeLock ? "화면 꺼짐 방지 대기" : "구형 브라우저 · 설정으로 막기";
+      p.className = "pill warn";
+    } else {
+      p.textContent = "화면 꺼짐 방지 꺼짐";
+      p.className = "pill";
+    }
+  }
+
+  function pickReady() {
+    var n = 0, total = 0;
+    activeItems().forEach(function (it) {
+      total++;
+      if (itemVoices(it).length) n++;
+    });
+    var p = $("pillAudio");
+    if (!total) {
+      p.textContent = "오늘 품목 없음";
+      p.className = "pill warn";
+      return;
+    }
+    if (n === total) {
+      p.textContent = "음성 준비 " + n + "/" + total;
+      p.className = "pill good";
+    } else {
+      p.textContent = "음성 준비 " + n + "/" + total + " (일부 대체)";
+      p.className = "pill warn";
+    }
+  }
+
+  function beginPlayback() {
+    playing = true;
+    setPlayingUI(true);
+    keepAwake();
+    // 구형 폰에서 화면이 꺼져도 재생이 이어지도록 무음 오디오를 계속 흘려 둔다.
+    try {
+      keepalive.volume = 1;
+      var pk = keepalive.play();
+      if (pk && pk.catch) pk.catch(function () {});
+    } catch (e) {}
+  }
+
+  function playItemOnce(i) {
+    var items = activeItems();
+    if (!items[i]) return;
+    stopAll(true);
+    mode = "broadcast";
+    beginPlayback();
+    idx = i;
+    playCurrent();
+  }
+
+  function playCurrent() {
+    if (!playing) return;
+    var items = activeItems();
+    if (!items.length) { stopAll(); return; }
+    if (idx >= items.length) {
+      if (!loopOn) { stopAll(); setSub("한 바퀴 다 돌았습니다."); return; }
+      idx = 0;
+    }
+    var it = items[idx];
+    var sel = skipped[it.name] ? null : pickSrc(it);
+    if (!sel) {
+      // 꺼진 품목이나 음성 없는 품목은 건너뛴다
+      skipStreak++;
+      if (skipStreak >= items.length) {
+        skipStreak = 0;
+        stopAll(true);
+        toast("켜진 방송 품목이 없거나 음성이 준비되지 않았습니다.");
+        return;
+      }
+      idx++;
+      gapTimer = setTimeout(playCurrent, 400);
+      return;
+    }
+    skipStreak = 0;
+    markNow(idx);
+    current = { type: "item", key: idx, name: it.name };
+    setSub("방송 중 · <b>" + escapeHtml(it.name) + "</b> (" + (idx + 1) + "/" + items.length + ") · " + escapeHtml(voiceLabel(sel.v)));
+    player.src = sel.src;
+    var p = player.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        toast("소리를 재생하지 못했습니다. 화면을 한 번 누른 뒤 다시 시작해 주세요.");
+        stopAll(true);
+      });
+    }
+    if (navigator.mediaSession) {
+      try {
+        navigator.mediaSession.metadata = new window.MediaMetadata({
+          title: it.name, artist: "제일축산 방송", album: (data && data.date) || ""
+        });
+      } catch (e) {}
+    }
+    // 다음 곡 미리 받아 두기
+    var nxt = items[(idx + 1) % items.length];
+    if (nxt) { var ns = pickSrc(nxt); if (ns) { var pre = new Audio(); pre.preload = "auto"; pre.src = ns.src; } }
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function afterEnded() {
+    if (!playing) return;
+    if (mode === "rec") { recAdvance(); return; }
+    idx++;
+    gapLeft = gapSec;
+    if (gapLeft <= 0) { playCurrent(); return; }
+    setSub("다음 방송까지 <span class='countdown'>" + gapLeft + "초</span>");
+    tickTimer = setInterval(function () {
+      gapLeft--;
+      if (gapLeft <= 0) { clearInterval(tickTimer); tickTimer = null; }
+      else setSub("다음 방송까지 <span class='countdown'>" + gapLeft + "초</span>");
+    }, 1000);
+    gapTimer = setTimeout(function () {
+      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+      playCurrent();
+    }, gapSec * 1000);
+  }
+
+  player.addEventListener("ended", afterEnded);
+  player.addEventListener("error", function () {
+    if (!playing) return;
+    toast("음성 파일을 열지 못했습니다. 다음 품목으로 넘어갑니다.");
+    idx++;
+    gapTimer = setTimeout(playCurrent, 600);
+  });
+
+  /* ---------------------------------------------------------------- 내 녹음 (IndexedDB) */
+  var DB_NAME = "jeil-broadcast";
+  var STORE = "recordings";
+  var db = null;
+
+  function openDB(cb) {
+    if (db) { cb(db); return; }
+    if (!window.indexedDB) { cb(null); return; }
+    var req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = function (e) {
+      var d = e.target.result;
+      if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: "id" });
+    };
+    req.onsuccess = function (e) { db = e.target.result; cb(db); };
+    req.onerror = function () { cb(null); };
+  }
+
+  function loadRecs() {
+    openDB(function (d) {
+      if (!d) { $("recEmpty").textContent = "이 브라우저는 녹음 저장을 지원하지 않습니다."; return; }
+      var tx = d.transaction(STORE, "readonly");
+      var st = tx.objectStore(STORE);
+      var out = [];
+      st.openCursor().onsuccess = function (e) {
+        var c = e.target.result;
+        if (c) { out.push(c.value); c.continue(); }
+        else {
+          out.sort(function (a, b) { return (a.added || 0) - (b.added || 0); });
+          recs = out.map(function (r) {
+            r.url = URL.createObjectURL(r.blob);
+            return r;
+          });
+          renderRecs();
+        }
+      };
+    });
+  }
+
+  function saveRec(file, cb) {
+    openDB(function (d) {
+      if (!d) { toast("녹음 저장을 지원하지 않는 브라우저입니다."); cb && cb(); return; }
+      var rec = {
+        id: "r" + Date.now() + Math.floor(Math.random() * 1000),
+        name: file.name || "녹음",
+        size: file.size || 0,
+        added: Date.now(),
+        blob: file
+      };
+      var tx = d.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(rec);
+      tx.oncomplete = function () { cb && cb(); };
+      tx.onerror = function () { toast("녹음 파일을 저장하지 못했습니다."); cb && cb(); };
+    });
+  }
+
+  function delRec(id) {
+    openDB(function (d) {
+      if (!d) return;
+      var tx = d.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).delete(id);
+      tx.oncomplete = function () { loadRecs(); };
+    });
+  }
+
+  function renderRecs() {
+    var box = $("recs");
+    box.innerHTML = "";
+    $("recEmpty").className = recs.length ? "empty hidden" : "empty";
+    recs.forEach(function (r) {
+      var row = document.createElement("div");
+      row.className = "recrow";
+      row.setAttribute("data-id", r.id);
+      var nm = document.createElement("div");
+      nm.className = "recname";
+      nm.textContent = r.name;
+      var s = document.createElement("small");
+      s.textContent = (r.size ? Math.round(r.size / 1024) + "KB" : "") + (r.added ? " · " + new Date(r.added).toLocaleDateString("ko-KR") : "");
+      nm.appendChild(s);
+      var pb = document.createElement("button");
+      pb.className = "minibtn";
+      pb.type = "button";
+      pb.textContent = "▶";
+      pb.onclick = function () { playRecOnce(r.id); };
+      var db2 = document.createElement("button");
+      db2.className = "minibtn danger";
+      db2.type = "button";
+      db2.textContent = "🗑";
+      db2.onclick = function () { if (confirm("'" + r.name + "' 을(를) 지울까요?")) delRec(r.id); };
+      row.appendChild(nm); row.appendChild(pb); row.appendChild(db2);
+      box.appendChild(row);
+    });
+  }
+
+  function playRecOnce(id) {
+    var i = 0;
+    for (var k = 0; k < recs.length; k++) if (recs[k].id === id) i = k;
+    mode = "rec";
+    stopAll(true);
+    beginPlayback();
+    recIdx = i;
+    playRecCurrent();
+  }
+
+  function playRecCurrent() {
+    if (!playing || !recs.length) return;
+    if (recIdx >= recs.length) {
+      if (!loopOn) { stopAll(); setSub("녹음 파일을 모두 재생했습니다."); return; }
+      recIdx = 0;
+    }
+    var r = recs[recIdx];
+    markNow(r.id);
+    current = { type: "rec", key: r.id, name: r.name };
+    setSub("녹음 재생 · <b>" + escapeHtml(r.name) + "</b> (" + (recIdx + 1) + "/" + recs.length + ")");
+    player.src = r.url;
+    var p = player.play();
+    if (p && p.catch) p.catch(function () { toast("녹음 파일을 재생하지 못했습니다."); stopAll(true); });
+  }
+
+  function recAdvance() {
+    recIdx++;
+    if (recIdx < recs.length || loopOn) {
+      gapTimer = setTimeout(playRecCurrent, 350);
+    } else {
+      stopAll();
+      setSub("녹음 파일을 모두 재생했습니다.");
+    }
+  }
+
+  /* ---------------------------------------------------------------- 이벤트 */
+  $("btnMain").onclick = function () {
+    if (playing) { stopAll(); return; }
+    if (view === "rec") {
+      if (!recs.length) { toast("먼저 녹음 파일을 불러오세요."); return; }
+      stopAll(true);
+      mode = "rec";
+      beginPlayback();
+      recIdx = 0;
+      playRecCurrent();
+      return;
+    }
+    if (!activeItems().length) { toast("오늘 방송할 품목이 없습니다."); return; }
+    stopAll(true);
+    mode = "broadcast";
+    beginPlayback();
+    idx = 0;
+    playCurrent();
+  };
+
+  $("btnRec").onclick = function () {
+    $("btnMain").onclick();
+  };
+
+  function showTab(which) {
+    view = which;
+    $("tabToday").className = "tab" + (which === "today" ? " on" : "");
+    $("tabRec").className = "tab" + (which === "rec" ? " on" : "");
+    $("paneToday").className = which === "today" ? "" : "hidden";
+    $("paneRec").className = which === "rec" ? "" : "hidden";
+    if (!playing) setPlayingUI(false);
+  }
+  $("tabToday").onclick = function () { showTab("today"); };
+  $("tabRec").onclick = function () { showTab("rec"); };
+
+  $("btnReload").onclick = function () {
+    toast("오늘 멘트를 새로 받습니다.");
+    loadData(true);
+  };
+
+  $("fileInput").onchange = function (e) {
+    var files = e.target.files || [];
+    if (!files.length) return;
+    var total = files.length;
+    var left = total;
+    for (var i = 0; i < files.length; i++) {
+      (function (f) {
+        saveRec(f, function () { if (--left === 0) { loadRecs(); toast(total + "개 파일을 불러왔습니다."); } });
+      })(files[i]);
+    }
+    e.target.value = "";
+  };
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && playing) keepAwake();
+  });
+
+  if (navigator.mediaSession && window.MediaMetadata) {
+    try {
+      navigator.mediaSession.setActionHandler("play", function () { if (!playing) $("btnMain").click(); });
+      navigator.mediaSession.setActionHandler("pause", function () { if (playing) stopAll(); });
+      navigator.mediaSession.setActionHandler("stop", function () { if (playing) stopAll(); });
+      navigator.mediaSession.setActionHandler("nexttrack", function () {
+        if (!playing) return;
+        if (mode === "rec") { recIdx++; playRecCurrent(); } else { idx++; playCurrent(); }
+      });
+    } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------------- 시작 */
+  renderGaps();
+  renderLoops();
+  setWakePill(null);
+  loadRecs();
+  loadData(false);
+})();
+</script>
+</body>
+</html>

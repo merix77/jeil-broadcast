@@ -1,0 +1,397 @@
+{
+ "version": "5c55e3e9dd24",
+ "date": "2026-12-11",
+ "weekday": "금",
+ "timeSlot": "오후 장보기",
+ "season": "겨울",
+ "term": "대설",
+ "weather": "흐림",
+ "mood": "금·토 · 오후 저녁반찬 · 주말 장보기",
+ "conditions": {
+  "date": "2026-12-11",
+  "weekday": "금",
+  "dayType": "금·토",
+  "weather": "흐림",
+  "timeSlot": "오후 장보기",
+  "mood": "금·토 · 오후 저녁반찬 · 주말 장보기",
+  "season": "겨울",
+  "term": "대설"
+ },
+ "generatedAt": "12월 11일 15:04",
+ "generatedAtISO": "2026-12-11T15:04:23+0900",
+ "randomVoice": {
+  "id": "DbbNuBL7lf62XwY7arQb",
+  "name": "Hugo",
+  "slot": "오후 장보기"
+ },
+ "voices": [
+  {
+   "id": "Cm89zxZzEGaMu7ajYw2K",
+   "label": "유진",
+   "ready": 16,
+   "total": 16
+  },
+  {
+   "id": "HcMLbdbsDrYk09bKNfCf",
+   "label": "SM 광고홍보",
+   "ready": 16,
+   "total": 16
+  },
+  {
+   "id": "DVso8k6q6ej2US2Ix1Qp",
+   "label": "Francisco",
+   "ready": 16,
+   "total": 16
+  },
+  {
+   "id": "DbbNuBL7lf62XwY7arQb",
+   "label": "Hugo",
+   "ready": 16,
+   "total": 16
+  },
+  {
+   "id": "1cvYB6rUehyXhtWlXQnf",
+   "label": "Trisha",
+   "ready": 16,
+   "total": 16
+  }
+ ],
+ "items": [
+  {
+   "kind": "opening",
+   "name": "여는 말",
+   "category": "안내",
+   "readUnit": "",
+   "price100": 0,
+   "price600": 0,
+   "sale": false,
+   "sale600": 0,
+   "text": "오후 장 보시는 길이죠. 하늘은 흐려도 고기는 오늘 들어온 것만 있습니다. 공릉도깨비시장 제일축산입니다.",
+   "textSource": "M",
+   "edited": false,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_f4bfb2f3d80618971dfb28161e720ca1.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_c9fab592202ba1cf7e922f37d87ee981.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_85a4639c92b9e0802bbbf56859583c64.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_998880290e11b4c552b74bc4ef8026cb.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_8bcef58b666c52d293306613a112daa9.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 생삼겹살",
+   "category": "가성비·냉삼",
+   "readUnit": "1근만",
+   "price100": 2800,
+   "price600": 16800,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 한돈 생삼겹살, 한 근에 16,800원입니다. 아침에 작업한 고기라 비계와 살코기 비율이 좋습니다",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_80cf74c9cb6a5bd449869cd13cbba652.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_5de609ebda8bba05a3b99c6ce0275dcd.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_fec855a03c792dc05744445b5e406cef.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_401b1e2dfdfa5fd1ebc7613838b9f518.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_95c162beb1e0eee766199be94695aeb7.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 한돈 목살",
+   "category": "구이·수육",
+   "readUnit": "1근만",
+   "price100": 2630,
+   "price600": 15800,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 한돈 목살, 한 근에 15,800원입니다. 지방이 적고 부드러워 구이, 수육, 찜요리등 다양한 요리에 잘 어울립니다",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d425757ef11d820a9fbaf282dab804f8.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_ea251c87a940074ef4d4de9bcdabaa51.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_0277883ed5d265b1beb7908adb5b6b0e.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_6082a93983c8c822db651c8717c26613.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_1549018f0598d6cad5ec7592aa1da198.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 한돈 등갈비",
+   "category": "구이·찜",
+   "readUnit": "1근만",
+   "price100": 2630,
+   "price600": 15800,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 한돈 등갈비, 한 근에 15,800원입니다. 뼈에 붙은 살이 두툼해 구이나 찜으로 좋습니다.",
+   "textSource": "P",
+   "edited": false,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_5613c7eaabe05bc985f6b2177bf210e5.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_9b3e066c5442eeb2baa931a6596592cb.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_a0cd9a011a02d85c97a30bcc247c3a13.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_48279500e828f37d62465a6df0750153.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_450050703b52ec063858b6600ea5aae8.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 돼지갈비",
+   "category": "구이·찜",
+   "readUnit": "1근만",
+   "price100": 1470,
+   "price600": 8800,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 한돈 돼지갈비, 한 근에 8,800원입니다. 고기 두께가 있어 양념해 굽거나 찜으로 쓰기 좋습니다. 양념 재우실 거면 지금 챙기세요.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_345e502144a838c4efc2784b2c8d0525.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_3e5f0573b83e09de7611333fb94c6834.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_bf8c84e1af19279a6deca1402ae9e3e9.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_8669ff00e8009e4dd312c9ff1dea3a5c.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_5f68c2ac592707e9391bd57017c92364.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 한돈 등심",
+   "category": "구이·돈가스",
+   "readUnit": "1근만",
+   "price100": 1300,
+   "price600": 7800,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 한돈 등심, 한 근에 7,800원입니다. 기름기가 적어 돈가스나 카레,짜장, 잡채로 쓰기 좋습니다.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d8e6382321bdf76e315d660fe3d48fb7.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_29f8be68339b3ce8654d2e4603cc50bd.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_228680979685e0b8d27afd92db4904ad.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_9a5828054c706047fdf3c3593c8e54d8.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_6ecffd240f1e6b1fda46fb1dd7c5b827.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 한돈 앞다리살",
+   "category": "찌개·제육",
+   "readUnit": "1근만",
+   "price100": 1570,
+   "price600": 9400,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 한돈 앞다리살, 한 근에 9,400원입니다. 앞다리 부위라 결이 고르고 볶아도 부드럽습니다.",
+   "textSource": "P",
+   "edited": false,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_49ac38072a144a5e43a0ae2ab1683ec4.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_fbfe482e0abd4649f11ecd9fe759fee1.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_fd6935b1b6d94b7bda3d39a50fcfa286.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_81862c4698a72f24716dc6ad64b9bdbd.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_fa2d15d1f26cd527298d9389fbe47ff8.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 한돈 생고기",
+   "category": "불고기·장조림",
+   "readUnit": "1근만",
+   "price100": 800,
+   "price600": 4800,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 한돈 생고기, 한 근에 4,800원입니다. 기름기 적은 뒷다리라 불고기나 장조림에 씁니다.",
+   "textSource": "P",
+   "edited": false,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_59581138e6be671ee9843f76355a3398.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_9f5e9465081a39104114a030e1a6a5b5.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_13c3621350f93f812cb89e7d91b1bdf2.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_6215cb953e266f26fdbda7ffe9ffca3a.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_548180a5dadd3ee57a6f24d4ff6e58da.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "추억의 냉동삼겹살",
+   "category": "가성비·냉삼",
+   "readUnit": "1근만",
+   "price100": 1500,
+   "price600": 9000,
+   "sale": false,
+   "sale600": 0,
+   "text": "추억의 냉동삼겹살, 한 근에 9,000원입니다. 저렴하고 맛있는 삼겹살입니다.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_9f649194fd03a3f1db977add04593db4.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_978f3a4b3b290f9d6d32e4887830a8d5.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_90f5456284954f45c741f5235fd83b47.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_ff7af0cd1ce1dedb2f89b6f8d0e1cb39.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_193653a576b8f344b1d65d3568cd5ca1.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "bridge",
+   "name": "소고기 안내",
+   "category": "안내",
+   "readUnit": "",
+   "price100": 0,
+   "price600": 0,
+   "sale": false,
+   "sale600": 0,
+   "text": "소고기 부위 이어서 안내드립니다. 필요한 부위만 골라 드리겠습니다.",
+   "textSource": "M",
+   "edited": false,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_9de31294c85da8aa42d5359a29783ce7.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_212258c52bc816b96d8921bf7fee9fa4.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_4cb0c02fa55e0622b6ccba9283fce110.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_8505e163c0484af554fc55528ef3c423.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_cb01e67d7283d1259e7d047be2219050.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 양지 국거리",
+   "category": "국거리·불고기",
+   "readUnit": "1근만",
+   "price100": 3500,
+   "price600": 21000,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 양지 국거리, 백 그램에 3,500원, 한 근에 21,000원입니다. 오래 끓일수록 국물맛이 진하며 고기가 퍼지지 않고 씹는 맛이 살아 있습니다.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_1aed2306fcbfaab4a51943393b862806.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_bda0715674316c9fe860bbad82661248.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_7f34e9c0ffb6e79ae281e4b30853f541.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_bbede7e27a7ea01b4435be960610f5ce.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_20b097579cf1d42b3f31402854648b85.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 차돌박이",
+   "category": "구이·찌개",
+   "readUnit": "100g만",
+   "price100": 5400,
+   "price600": 32400,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 육우 차돌박이, 백 그램에 5,400원입니다. 특유의 차돌향이 고소합니다.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_2794074b3e73a705734751540adf10f7.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_a69b846c6822364c7822bac73f1433b0.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_d4a4c157648623784bdbe6e1287c4653.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_843ed0d1f8d9fd0044ca31c2e8d14b6c.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_fa94c00cc82c2761c108ed5b925b5d01.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 꽃등심",
+   "category": "구이·스테이크",
+   "readUnit": "100g만",
+   "price100": 8000,
+   "price600": 48000,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 꽃등심, 백 그램에 8,000원입니다. 기름기가 적고 결이 고와 구이로 무난합니다.",
+   "textSource": "P",
+   "edited": false,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d7fd2252a0bd8bf8aec251113d2dd52f.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_7090d0b2ca80b129b4cc3c6fd013a849.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_1193a3edae6e8e023e2e6fb7b05fc9d4.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_b30ee6e505e686bf29a083430813b3d3.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_6a0d28b2199b89403118c2a03f9bb758.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 채끝등심",
+   "category": "구이·스테이크",
+   "readUnit": "자동",
+   "price100": 7000,
+   "price600": 42000,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 채끝등심, 백 그램에 7,000원입니다. 등심 뒤쪽에 붙은 부위라 감칠맛이 있습니다.",
+   "textSource": "P",
+   "edited": false,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_8212b7fd3be6990f1c812939bc1ca5ec.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_e3e88b0f67782cfde00703d98b76df34.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_a14d248d5edb9ed98732cc5615bd1646.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_5265e259b1af5824cd4365101cd3c536.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_8a1545dcb0bfc8f97b9598a8c6a79812.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 특수부위",
+   "category": "구이·특수부위",
+   "readUnit": "100g만",
+   "price100": 9000,
+   "price600": 54000,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 특수부위, 백 그램에 9,000원입니다. 소한마리에서 적게 나오는 부드럽고 맛있는 귀한부위입니다.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_02136ad22e7975285a4c6d1b28072126.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_4116706c1b3fb66e36baa1dfc754f5ab.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_2cffb49fd4466d11a399ee893d4bb5a6.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_5b1cadf74ce8657658fec77a3e9ac2d2.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_4ab38097e3201ab6922205ef830d6bac.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 육우 육회",
+   "category": "소고기·직접가공",
+   "readUnit": "1팩만",
+   "price100": 2000,
+   "price600": 12000,
+   "sale": false,
+   "sale600": 0,
+   "text": "바로 손질해 더 싱싱한 육회, 한 팩에 12,000원입니다. 소스도 같이 드립니다.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_307c5f79f0d2670b4e3e4dcddf925c54.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_3ebc6958ef30f5b15cff6c3af3f60e9b.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_95f95cb465a51155c2699db48a82f3f8.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_b98e18ef8507ebf7ce0d469f0fd48829.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_b8b5f820222ade71447768718634d5dd.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  }
+ ]
+}
