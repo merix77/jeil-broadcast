@@ -240,9 +240,12 @@
   var BOOSTS = [[1, "보통 1x"], [2, "크게 2x"], [3, "최대 3x"]];
   var boost = parseFloat(LS.get("jb.boost", "2"));
   if (!BOOSTS.some(function (o) { return o[0] === boost; })) boost = 2;
-  // Web Audio 실시간 증폭: <audio> → 컴프레서(찍어짐 방지) → 게인(부스트) → 스피커
+  // Web Audio 실시간 증폭: <audio> → preGain(음원별 보정) → 컴프레서(찍어짐 방지) → 게인(부스트) → 스피커
   // (mp3 가 이미 0dB 까지 올라가 있어 <audio> volume 만으로는 더 커지지 않는다)
-  var audioCtx = null, boostSrc = null, boostComp = null, gainNode = null, boostFailed = false;
+  // preGain: 미리 만들어 둔 마스터링 mp3(-8.5dB)와 /api/speak 실시간 음원(원본 그대로)의
+  //   음량 차이를 메운다. 실시간 음원만 +14dB(5.0배)로 올리고, 뒤의 컴프레서가 피크를 눌러 준다.
+  var audioCtx = null, boostSrc = null, preGain = null, boostComp = null, gainNode = null, boostFailed = false;
+  var SPEAK_PRE_GAIN = 5.0;   // /api/speak 실시간 음원 보정 (약 +14dB)
   var recIdx = 0;
   var skipStreak = 0;
 
@@ -345,6 +348,36 @@
     });
   }
 
+  // 바퀴가 바뀌는 순간(마지막 트랙 → 1번, 쉬는 시간 끝나고 재개) 구글 시트를 조용히 한 번 다시 받아
+  // 바뀐 멘트·새로 켜진 품목을 다음 재생에 반영한다. 실패하거나 4초를 넘기면 아무 말 없이
+  // 지금 data 로 그대로 이어서 재생한다. (2026-12-11 고니님 지시)
+  var lapRefreshBusy = false;
+  function refreshSheetForLap(done) {
+    if (lapRefreshBusy) { done(); return; }
+    lapRefreshBusy = true;
+    var finished = false;
+    function finish(j) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      lapRefreshBusy = false;
+      if (j && j.items && j.items.length && playing) {
+        try {
+          data = j;
+          window.__jbVersion = j.version;
+          if (voice === "random" && lapCandidates().indexOf(lapVoice) < 0) startLap("");
+          renderMeta();
+          renderVoices();
+          renderItems();
+          pickReady();
+        } catch (e) {}
+      }
+      done();
+    }
+    var timer = setTimeout(function () { finish(null); }, 4000);
+    getJSON(API_BASE + "/api/sheet?t=" + new Date().getTime(), finish, function () { finish(null); });
+  }
+
   function activeItems() {
     return (data && data.items) ? data.items : [];
   }
@@ -423,7 +456,18 @@
     }
   }
 
+  function voiceIsValid() {
+    if (voice === "random") return true;
+    var vs = (data && data.voices) || [];
+    if (!vs.length) return true;   // 아직 데이터를 받기 전
+    for (var i = 0; i < vs.length; i++) if (vs[i].id === voice) return true;
+    return false;
+  }
+
   function renderVoices() {
+    // 2026-12-11: 저장해 둔 성우가 라인업에서 빠졌으면(Francisco·Hugo·Trisha·Oki 등)
+    //   버튼이 하나도 안 켜진 채로 남지 않게 랜덤(자동)으로 돌린다.
+    if (!voiceIsValid()) { voice = "random"; LS.set("jb.voice", voice); }
     var box = $("voices");
     box.innerHTML = "";
     var total = activeItems().length;
@@ -436,12 +480,10 @@
       b.className = "chip" + (voice === v.id ? " on" : "");
       var label = v.label;
       if (v.id === "random") {
-      if (v.id === "random") {
         var lapName = voiceLabel(lapVoice);
         if (!lapName || lapName === lapVoice) lapName = "";
         var rvName = lapName || ((data && data.randomVoice && data.randomVoice.name) || "");
         label = "🎲 랜덤(자동)" + (rvName ? " · " + rvName : "");
-      }
       }
       else label = "🎤 " + v.label;
       b.innerHTML = label + "<small>" + (v.ready || 0) + "/" + (v.total || total) + " 준비</small>";
@@ -571,7 +613,12 @@
   function resumeAfterRest() {
     sessionPlayStartMs = Date.now();   // 쉬는 시간 뒤부터 다시 시간을 센다
     beginPlayback();
-    playCurrent();                     // 멈춰 두었던 다음 트랙부터 이어서
+    if (idx < activeItems().length) {
+      // 재개할 때도 시트를 조용히 새로 받아 반영한 뒤 이어서 재생
+      refreshSheetForLap(function () { if (playing) playCurrent(); });
+      return;
+    }
+    playCurrent();                     // 바퀴 경계면 playCurrent 가 시트 새로고침까지 처리한다
   }
 
 
@@ -615,7 +662,7 @@
       if (it.sale) {
         var sb = document.createElement("span");
         sb.className = "badge sale";
-        sb.textContent = "세일";
+        sb.textContent = "🔥 세일";
         badges.appendChild(sb);
       }
       if (it.textSource === "N" || it.edited) {
@@ -797,6 +844,8 @@
       try {
         audioCtx = new AC();
         boostSrc = audioCtx.createMediaElementSource(player);
+        preGain = audioCtx.createGain();
+        preGain.gain.value = 1.0;
         boostComp = audioCtx.createDynamicsCompressor();
         boostComp.threshold.value = -14;   // 이 위로 올라오는 소리만 눌러 준다
         boostComp.knee.value = 6;
@@ -805,17 +854,19 @@
         boostComp.release.value = 0.1;
         gainNode = audioCtx.createGain();
         gainNode.gain.value = boost;
-        boostSrc.connect(boostComp);
+        boostSrc.connect(preGain);
+        preGain.connect(boostComp);
         boostComp.connect(gainNode);
         gainNode.connect(audioCtx.destination);
       } catch (e) {
         // CORS·오래된 브라우저 등: 부스트 없이 일반 <audio> 로 안전하게 돌린다
         boostFailed = true;
         try { if (boostSrc) boostSrc.disconnect(); } catch (e2) {}
+        try { if (preGain) preGain.disconnect(); } catch (e2) {}
         try { if (boostComp) boostComp.disconnect(); } catch (e2) {}
         try { if (gainNode) gainNode.disconnect(); } catch (e2) {}
         try { if (audioCtx && audioCtx.close) audioCtx.close(); } catch (e2) {}
-        audioCtx = null; boostSrc = null; boostComp = null; gainNode = null;
+        audioCtx = null; boostSrc = null; preGain = null; boostComp = null; gainNode = null;
         setSub("음량 부스트를 켜지 못해 보통 음량으로 재생합니다.");
         return null;
       }
@@ -828,6 +879,16 @@
 
   function applyBoost() {
     try { if (gainNode && audioCtx) gainNode.gain.value = boost; } catch (e) {}
+  }
+
+  // 재생하려는 음원에 맞춰 preGain 을 정한다.
+  //   /api/speak (시트에서 방금 바뀐 멘트를 그 자리에서 만든 음성) → 5.0배
+  //   미리 만들어 둔 마스터링 mp3 · 내 녹음 파일 → 1.0배
+  function setPreGainForSrc(src) {
+    var isLive = String(src == null ? "" : src).indexOf("/api/speak") >= 0;
+    var g = isLive ? SPEAK_PRE_GAIN : 1.0;
+    try { if (preGain) preGain.gain.value = g; } catch (e) {}
+    return g;
   }
 
   function renderBoosts() {
@@ -855,6 +916,8 @@
     return {
       context: audioCtx ? audioCtx.state : null,
       gain: gainNode ? gainNode.gain.value : null,
+      preGain: preGain ? preGain.gain.value : null,
+      srcLive: String(player.currentSrc || player.src || "").indexOf("/api/speak") >= 0,
       boost: boost,
       failed: boostFailed
     };
@@ -899,9 +962,15 @@
     if (!items.length) { stopAll(); return; }
     if (idx >= items.length) {
       if (!loopOn) { stopAll(); setSub("한 바퀴 다 돌았습니다."); return; }
-      // 새 바퀴 시작 — 랜덤 모드면 직전과 다른 성우로
-      if (voice === "random") { startLap(lapVoice); renderVoices(); }
-      idx = 0;
+      // 새 바퀴 시작 — 시트를 조용히 새로 받아 바뀐 멘트·새 품목을 반영한 뒤,
+      // 랜덤 모드면 직전과 다른 성우로 1번부터 다시 시작한다.
+      refreshSheetForLap(function () {
+        if (!playing) return;
+        if (voice === "random") { startLap(lapVoice); renderVoices(); }
+        idx = 0;
+        playCurrent();
+      });
+      return;
     }
     var it = items[idx];
     var sel = skipped[it.name] ? null : pickSrc(it);
@@ -923,6 +992,7 @@
     current = { type: "item", key: idx, name: it.name };
     setSub("방송 중 · <b>" + escapeHtml(it.name) + "</b> (" + (idx + 1) + "/" + items.length + ") · " + escapeHtml(voiceLabel(sel.v)));
     player.src = sel.src;
+    setPreGainForSrc(sel.src);
     var p = player.play();
     if (p && p.catch) {
       p.catch(function () {
@@ -1090,6 +1160,7 @@
     current = { type: "rec", key: r.id, name: r.name };
     setSub("녹음 재생 · <b>" + escapeHtml(r.name) + "</b> (" + (recIdx + 1) + "/" + recs.length + ")");
     player.src = r.url;
+    setPreGainForSrc(r.url);
     var p = player.play();
     if (p && p.catch) p.catch(function () { toast("녹음 파일을 재생하지 못했습니다."); stopAll(true); });
   }

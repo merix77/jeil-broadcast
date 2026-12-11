@@ -21,16 +21,19 @@ const PLAYLIST_CANDIDATES = [
   "https://raw.githubusercontent.com/merix77/jeil-broadcast/main/data/playlist.json",
 ];
 
+// 한국인 원어민 5명 (2026-12-11: Francisco·Hugo·Trisha·Oki 제외)
 const EL_VOICES = [
   ["Cm89zxZzEGaMu7ajYw2K", "유진"],
   ["HcMLbdbsDrYk09bKNfCf", "SM 광고홍보"],
-  ["DVso8k6q6ej2US2Ix1Qp", "Francisco"],
-  ["DbbNuBL7lf62XwY7arQb", "Hugo"],
-  ["1cvYB6rUehyXhtWlXQnf", "Trisha"],
+  ["xsfFw9plbX0VhNMhHgl1", "Apollo"],
+  ["AWZfNB5bhdhHgZbXMSgx", "Danbi"],
+  ["M0glFuuemBDoLghG62l7", "Jubal"],
 ];
 // 고니님 지시(2026-12-11): "바로 썰어드린다는 멘트들은 빼" — 썰기를 권하는 말만 막는다.
 // "얇게 썰어 부드럽고…" 같은 식감 설명은 막지 않는다(2026-12-11 재지시).
 const BANNED_TOKENS = ["썰어 드", "썰어드"];
+// 고니님 지시(2026-12-11): 세일 품목은 방송에서 맨 먼저, 맨 앞에 "오늘 특가 세일입니다!" 를 붙여 강조.
+const SALE_PREFIX = "오늘 특가 세일입니다! ";
 const BEEF_KINDS = ["육우", "한우", "수입우", "소", "송아지"];
 const PORK_WORDS = [
   "돼지", "한돈", "삼겹", "목살", "오겹", "전지", "후지", "항정", "등뼈", "갈비살", "미삼",
@@ -170,13 +173,16 @@ function parseSheet(rows) {
     // 자동 생성 멘트(P열)만 cleanScriptText 를 거친다.
     if (!edited) text = cleanScriptText(text);
     const sale600 = num(cell(row, 10));
+    const onSale = truthy(cell(row, 9)) && sale600 > 0;
+    // 세일 품목은 맨 앞에 특가 세일 안내를 붙인다(사장님이 Q열에 직접 고친 멘트는 그대로).
+    if (onSale && !edited && text && !text.startsWith(SALE_PREFIX)) text = SALE_PREFIX + text;
     items.push({
       active: truthy(cell(row, 0)),
       category: cell(row, 1),
       sheetItem: cell(row, 2),
       name,
       readUnit: cell(row, 8) || "자동",
-      sale: truthy(cell(row, 9)) && sale600 > 0,
+      sale: onSale,
       sale600,
       price100: num(cell(row, 11)),
       price600: num(cell(row, 12)),
@@ -248,8 +254,16 @@ function buildScript(parsed) {
       text: opening, textSource: "M", edited: false,
     });
   }
-  const beef = items.filter((it) => isBeef(it));
-  const pork = items.filter((it) => !isBeef(it));
+  // 세일 품목이 있으면 여는 말 다음에 세일 품목 전부(돼지→소), 그다음 일반 돼지 → 소고기 안내 → 일반 소.
+  // 세일 품목이 없으면 예전처럼 돼지 → 소고기 안내 → 소 그대로다.
+  const saleItems = items.filter((it) => it.sale);
+  const rest = items.filter((it) => !it.sale);
+  const salePork = saleItems.filter((it) => !isBeef(it));
+  const saleBeef = saleItems.filter((it) => isBeef(it));
+  const beef = rest.filter((it) => isBeef(it));
+  const pork = rest.filter((it) => !isBeef(it));
+  for (const it of salePork) script.push(Object.assign({}, it, { kind: "item" }));
+  for (const it of saleBeef) script.push(Object.assign({}, it, { kind: "item" }));
   for (const it of pork) script.push(Object.assign({}, it, { kind: "item" }));
   if (pork.length && beef.length) {
     const bridgeText = cleanScriptText(parsed.bridge);
@@ -336,7 +350,7 @@ async function buildPayload(req) {
       audio = {};
       for (const [vid] of EL_VOICES) {
         audio[vid] =
-          `${base}/api/speak?voiceId=${vid}&text=${encodeURIComponent(entry.text)}`;
+          `${base}/api/speak?v=v4&voiceId=${vid}&text=${encodeURIComponent(entry.text)}`;
       }
     }
     let defaultVoice = audio[rvId]

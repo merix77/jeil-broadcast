@@ -9,14 +9,36 @@
 
 const crypto = require("crypto");
 
+// 한국인 원어민 5명 (2026-12-11: Francisco·Hugo·Trisha·Oki 제외)
 const VOICES = [
   "Cm89zxZzEGaMu7ajYw2K",
   "HcMLbdbsDrYk09bKNfCf",
-  "DVso8k6q6ej2US2Ix1Qp",
-  "DbbNuBL7lf62XwY7arQb",
-  "1cvYB6rUehyXhtWlXQnf",
+  "xsfFw9plbX0VhNMhHgl1",
+  "AWZfNB5bhdhHgZbXMSgx",
+  "M0glFuuemBDoLghG62l7",
 ];
 const MAX_TEXT = 800;
+// 2026-12-11 고니님 지시: 구형 eleven_multilingual_v2 → eleven_v4 로 교체,
+// 이후로는 "늘 최신형" — 같은 날 미리 만든 mp3 와 모델을 맞추려고
+// sync 가 남기는 data/tts_model.json 을 읽고, 없으면 eleven_v4 로 간다.
+function loadModel() {
+  try {
+    const fs = require("fs");
+    const path = require("path");
+    const m = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "tts_model.json"), "utf8")).model;
+    if (typeof m === "string" && /^eleven_v\d+$/.test(m)) return m;
+  } catch (e) {
+    /* 배포본에 파일이 없으면 아래 기본값 */
+  }
+  return "eleven_v4";
+}
+const EL_MODEL = loadModel();
+const VOICE_SETTINGS = {
+  stability: 0.45,
+  similarity_boost: 0.78,
+  style: 0.35,
+  use_speaker_boost: true,
+};
 
 const KO_DIGITS = "영일이삼사오육칠팔구";
 const KO_SMALL_UNITS = ["", "십", "백", "천"];
@@ -103,7 +125,8 @@ module.exports = async function handler(req, res) {
         headers: { "xi-api-key": apiKey, "Content-Type": "application/json" },
         body: JSON.stringify({
           text: speakText,
-          model_id: "eleven_multilingual_v2",
+          model_id: EL_MODEL,
+          voice_settings: VOICE_SETTINGS,
         }),
       }
     );
@@ -114,8 +137,8 @@ module.exports = async function handler(req, res) {
     const buf = Buffer.from(await r.arrayBuffer());
     res.setHeader("Content-Type", "audio/mpeg");
     res.setHeader("Content-Length", String(buf.length));
-    // 같은 문구는 다시 만들지 않는다 (브라우저 1일 · Vercel CDN 1일)
-    res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=86400");
+    // 같은 문구는 다시 만들지 않는다 (브라우저·Vercel CDN 모두 30일 — 2026-12-11 고니님 지시)
+    res.setHeader("Cache-Control", "public, max-age=2592000, s-maxage=2592000");
     res.setHeader("ETag", '"' + crypto.createHash("sha1").update(buf).digest("hex") + '"');
     return res.status(200).send(buf);
   } catch (e) {

@@ -1,59 +1,59 @@
 {
- "version": "dd5e507021d6",
+ "version": "ef8e3b7dfd78",
  "date": "2026-12-11",
  "weekday": "금",
- "timeSlot": "오후 장보기",
+ "timeSlot": "저녁 장보기",
  "season": "겨울",
  "term": "대설",
  "weather": "흐림",
- "mood": "금·토 · 오후 저녁반찬 · 주말 장보기",
+ "mood": "금·토 · 마감 타임 · 주말 장보기",
  "conditions": {
   "date": "2026-12-11",
   "weekday": "금",
   "dayType": "금·토",
   "weather": "흐림",
-  "timeSlot": "오후 장보기",
-  "mood": "금·토 · 오후 저녁반찬 · 주말 장보기",
+  "timeSlot": "저녁 장보기",
+  "mood": "금·토 · 마감 타임 · 주말 장보기",
   "season": "겨울",
   "term": "대설"
  },
- "generatedAt": "12월 11일 16:06",
- "generatedAtISO": "2026-12-11T16:06:25+0900",
+ "generatedAt": "12월 11일 18:07",
+ "generatedAtISO": "2026-12-11T18:07:53+0900",
  "randomVoice": {
-  "id": "DbbNuBL7lf62XwY7arQb",
-  "name": "Hugo",
-  "slot": "오후 장보기"
+  "id": "Cm89zxZzEGaMu7ajYw2K",
+  "name": "유진",
+  "slot": "저녁 장보기"
  },
  "voices": [
   {
    "id": "Cm89zxZzEGaMu7ajYw2K",
    "label": "유진",
-   "ready": 16,
-   "total": 17
+   "ready": 18,
+   "total": 18
   },
   {
    "id": "HcMLbdbsDrYk09bKNfCf",
    "label": "SM 광고홍보",
-   "ready": 16,
-   "total": 17
+   "ready": 18,
+   "total": 18
   },
   {
-   "id": "DVso8k6q6ej2US2Ix1Qp",
-   "label": "Francisco",
-   "ready": 16,
-   "total": 17
+   "id": "xsfFw9plbX0VhNMhHgl1",
+   "label": "Apollo",
+   "ready": 18,
+   "total": 18
   },
   {
-   "id": "DbbNuBL7lf62XwY7arQb",
-   "label": "Hugo",
-   "ready": 16,
-   "total": 17
+   "id": "AWZfNB5bhdhHgZbXMSgx",
+   "label": "Danbi",
+   "ready": 18,
+   "total": 18
   },
   {
-   "id": "1cvYB6rUehyXhtWlXQnf",
-   "label": "Trisha",
-   "ready": 16,
-   "total": 17
+   "id": "M0glFuuemBDoLghG62l7",
+   "label": "Jubal",
+   "ready": 18,
+   "total": 18
   }
  ],
  "items": [
@@ -66,17 +66,17 @@
    "price600": 0,
    "sale": false,
    "sale600": 0,
-   "text": "오후 장 보시는 길이죠. 하늘은 흐려도 고기는 오늘 들어온 것만 있습니다. 공릉도깨비시장 제일축산입니다.",
+   "text": "오늘 장 마감 전이네요. 금요일이라 한 주 고생 많으셨습니다. 공릉도깨비시장 제일축산입니다.",
    "textSource": "M",
    "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_f4bfb2f3d80618971dfb28161e720ca1.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_c9fab592202ba1cf7e922f37d87ee981.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_85a4639c92b9e0802bbbf56859583c64.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_998880290e11b4c552b74bc4ef8026cb.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_8bcef58b666c52d293306613a112daa9.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_ab5ad966bc04c0a20fea4fcfbbf31c95.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_7116de6161a93ddbcea9d3af6caa237e.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_3d47622491b1bc352fe3bd08b321c040.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_b1d0805f906243b30fe4f67902736bee.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_37dc20f49347361c0c8b436b2221d27a.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -87,17 +87,17 @@
    "price600": 16800,
    "sale": false,
    "sale600": 0,
-   "text": "국내산 한돈 생삼겹살, 한 근에 16,800원입니다. 아침에 작업한 고기라 비계와 살코기 비율이 좋습니다",
+   "text": "국내산 한돈 생삼겹살, 한 근에 16,800원입니다. 아침에 작업한 고기라 지방과 살코기 비율이 좋습니다",
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_80cf74c9cb6a5bd449869cd13cbba652.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_5de609ebda8bba05a3b99c6ce0275dcd.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_fec855a03c792dc05744445b5e406cef.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_401b1e2dfdfa5fd1ebc7613838b9f518.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_95c162beb1e0eee766199be94695aeb7.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_e7e400b24d9dd017734476d0e9693c9f.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_6a7664e759011e5449daf10f2f1e2d0d.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_ab54494093d004e0989d7242583c1604.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_5a721f2922b7bfb6756f499db2e40521.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_28bf4fba9aa0034a3be21f29f027b826.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -112,13 +112,13 @@
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d425757ef11d820a9fbaf282dab804f8.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_ea251c87a940074ef4d4de9bcdabaa51.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_0277883ed5d265b1beb7908adb5b6b0e.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_6082a93983c8c822db651c8717c26613.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_1549018f0598d6cad5ec7592aa1da198.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_a408dfb8fa1b82876bfc996bbc3a26bd.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_f7f63e174e3eab32695c919f2593a580.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_3c893a1b70b70b00e9fafe778b0caaa5.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_0014e11a81dbf8af222f1d3c87fdeefd.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_76d101ff3cd1bfbadce1fe8d167f4d35.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -133,13 +133,13 @@
    "textSource": "P",
    "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_5613c7eaabe05bc985f6b2177bf210e5.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_9b3e066c5442eeb2baa931a6596592cb.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_a0cd9a011a02d85c97a30bcc247c3a13.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_48279500e828f37d62465a6df0750153.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_450050703b52ec063858b6600ea5aae8.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d016a9ebf8007b20a550c91998115113.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_1b7999c4b765fca6d04ce8a0d362c379.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_1c5f3fae7af8609af6dec75e38f3bc7f.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_648e0e18843eb5daca1ddbee0223aaab.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_4c0d2ed51fd875cff0e6e2f282bc91b1.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -154,13 +154,13 @@
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_345e502144a838c4efc2784b2c8d0525.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_3e5f0573b83e09de7611333fb94c6834.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_bf8c84e1af19279a6deca1402ae9e3e9.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_8669ff00e8009e4dd312c9ff1dea3a5c.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_5f68c2ac592707e9391bd57017c92364.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_e66d6581ef863f9592e28b255b9f9b2b.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_688f2a07a738d1bd8df98295dc185288.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_7a48b083f0659c634916c282fa09e673.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_e91752b0f99507b94e96f648e73385ce.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_613963670801478ed9ae7732620caf7e.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -175,13 +175,13 @@
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d8e6382321bdf76e315d660fe3d48fb7.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_29f8be68339b3ce8654d2e4603cc50bd.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_228680979685e0b8d27afd92db4904ad.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_9a5828054c706047fdf3c3593c8e54d8.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_6ecffd240f1e6b1fda46fb1dd7c5b827.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_cc9e32cf64b7493a59b0068ececa474a.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_706f06ec87aa08e179200298eeeaa577.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_cd7f9476369b35bd029f8d57db8a8f3d.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_d9ae4818ffaed4bc804bac3c3fdd883b.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_ccf25b5bcc9f0d4d19799658e9545065.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -196,13 +196,34 @@
    "textSource": "P",
    "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_49ac38072a144a5e43a0ae2ab1683ec4.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_fbfe482e0abd4649f11ecd9fe759fee1.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_fd6935b1b6d94b7bda3d39a50fcfa286.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_81862c4698a72f24716dc6ad64b9bdbd.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_fa2d15d1f26cd527298d9389fbe47ff8.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_87716173f11bc597d7df5f43ca88cc1e.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_2465f7d8abe475ceb74f68db71d72b84.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_93d6d971e9212660eb29392351e87922.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_fd7b31ee26f5efc84baca9c53be76dd5.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_fb12b8b17ffe98cc7b6a8b5b4d8b11b6.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 한돈 대패 꽃목살",
+   "category": "찌개·제육",
+   "readUnit": "1근만",
+   "price100": 2630,
+   "price600": 15800,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 한돈 대패 꽃목살, 한 근에 15,800원입니다. 지방적고 부드러운 목살을 얇게 썰어 쉽게 구워 편하게 드실수 있습니다.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_32f4643df85644d22ec2174c539cc122.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_90c61092df25df869039460a0f8e714c.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_6e37afecb816f58da44b8d10bca3474a.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_7e6966b16228e9a6bd1edf40eec0f5cf.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_d245e6e9773f9e731b9de7f45e6f6f58.mp3"
+   },
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -217,13 +238,13 @@
    "textSource": "P",
    "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_59581138e6be671ee9843f76355a3398.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_9f5e9465081a39104114a030e1a6a5b5.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_13c3621350f93f812cb89e7d91b1bdf2.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_6215cb953e266f26fdbda7ffe9ffca3a.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_548180a5dadd3ee57a6f24d4ff6e58da.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_2d2906f15b4e1c65b280021a6538a174.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_a5086332aba511db15b8519e7b443825.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_81ef2bc7020f8bc4810133a40d466e70.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_a9d58b95b4ba6a6ae5d5e49f4d0ecdcd.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_0d6141a4f4d6df5cf30fd8cb08c64de8.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -238,13 +259,13 @@
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_9f649194fd03a3f1db977add04593db4.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_978f3a4b3b290f9d6d32e4887830a8d5.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_90f5456284954f45c741f5235fd83b47.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_ff7af0cd1ce1dedb2f89b6f8d0e1cb39.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_193653a576b8f344b1d65d3568cd5ca1.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_28128e6ca5dedef9d871270c59f9334f.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_6417a33be209269d80774c2d6196e63e.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_63d8791bfbeba96d0526e4c85303209b.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_26ebd2613c45683608ba13c4ac3ef8e9.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_67465751a3c2dd72d5876c08afe387f1.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "bridge",
@@ -255,17 +276,17 @@
    "price600": 0,
    "sale": false,
    "sale600": 0,
-   "text": "소고기 부위 이어서 안내드립니다. 필요한 부위만 골라 드리겠습니다.",
+   "text": "이제부터는 소고기입니다. 소고기 부위 안내드립니다.",
    "textSource": "M",
    "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_9de31294c85da8aa42d5359a29783ce7.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_212258c52bc816b96d8921bf7fee9fa4.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_4cb0c02fa55e0622b6ccba9283fce110.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_8505e163c0484af554fc55528ef3c423.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_cb01e67d7283d1259e7d047be2219050.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_b53dc6a2f83dfb038d09766da55e1f3e.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_cd33f4d0e0f7816147e53f8466ce66bc.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_23d0d0f216d5b874374d3b1b949789d4.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_28a0a921698ede3d265ae5d330f8534b.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_6fd3d1427c545196f080b3b982bfbb3d.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -280,13 +301,13 @@
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_1aed2306fcbfaab4a51943393b862806.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_bda0715674316c9fe860bbad82661248.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_7f34e9c0ffb6e79ae281e4b30853f541.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_bbede7e27a7ea01b4435be960610f5ce.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_20b097579cf1d42b3f31402854648b85.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_dbedb468c5a71fbb9bb881116b32bcae.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_0676b37d20b339f0ba6c0d421dbe4b5e.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_aed5c37b60b144cd2db666b963b16457.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_e46e40d417142c99652b219af0990c88.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_e5e35fb958149801cbc92c8a6a324c5c.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -300,8 +321,14 @@
    "text": "국내산 차돌박이, 백 그램에 5,400원입니다. 특유의 차돌향이 고소합니다.",
    "textSource": "Q",
    "edited": true,
-   "audio": {},
-   "defaultVoice": ""
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_62641b109f36eef7cf17653bb0c46976.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_a03cba4bb2a0b9774790e0101fbcb3ca.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_9bd2b751b3cc79b25e6e9f625a153140.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_6416b738326579fa480256f26be4f89e.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_ba2a4c213ea265b8986e7b7ddd827e4e.mp3"
+   },
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -316,13 +343,13 @@
    "textSource": "P",
    "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d7fd2252a0bd8bf8aec251113d2dd52f.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_7090d0b2ca80b129b4cc3c6fd013a849.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_1193a3edae6e8e023e2e6fb7b05fc9d4.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_b30ee6e505e686bf29a083430813b3d3.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_6a0d28b2199b89403118c2a03f9bb758.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_01e04ed6921763ac5bd0234330713690.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_ed89caee097b7bcaeb0018dcbd4eac97.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_56134226ab4efc3aba4dedcc4fe0a9e2.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_21b2a9fa19e8fd22216c77d15a71eeb6.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_6138c187cd5af04a34d734abe5a8ac60.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -333,17 +360,17 @@
    "price600": 42000,
    "sale": false,
    "sale600": 0,
-   "text": "국내산 채끝등심, 백 그램에 7,000원입니다. 등심 뒤쪽에 붙은 부위라 감칠맛이 있습니다.",
-   "textSource": "Q",
-   "edited": true,
+   "text": "국내산 채끝등심, 백 그램에 7,000원입니다. 등심 뒤쪽에 붙은 부위라 부드럽고 감칠맛이 있습니다.",
+   "textSource": "P",
+   "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_8212b7fd3be6990f1c812939bc1ca5ec.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_e3e88b0f67782cfde00703d98b76df34.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_a14d248d5edb9ed98732cc5615bd1646.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_5265e259b1af5824cd4365101cd3c536.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_8a1545dcb0bfc8f97b9598a8c6a79812.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_576a14e18876f4b17e23c5a924290116.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_301d461d7aadce41ed089728c8b2b161.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_4a2efaba21855dcb8048a54df718b8a0.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_24d3b000558b0f76838c3cbd3bbad079.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_b133b10fcf6427321c0df3427705e264.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -358,13 +385,13 @@
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_02136ad22e7975285a4c6d1b28072126.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_4116706c1b3fb66e36baa1dfc754f5ab.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_2cffb49fd4466d11a399ee893d4bb5a6.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_5b1cadf74ce8657658fec77a3e9ac2d2.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_4ab38097e3201ab6922205ef830d6bac.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_703602f1655e64c91c873e191b75b23e.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_0f59e03f21cf3a0133d81c744a9bebd3.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_7c631f9b68c958cd04f1500b4d3ba1be.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_ab8a656cb826498da535140727942841.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_d7fbec27afd59ee1d988293ac2b37ca7.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -375,17 +402,17 @@
    "price600": 12000,
    "sale": false,
    "sale600": 0,
-   "text": "바로 손질해 더 싱싱한 육회, 한 팩에 12,000원입니다. 소스도 같이 드립니다.",
+   "text": "매장에서 직접 바로 손질해 더 싱싱한 육회, 한 팩에 12,000원입니다. 소스도 같이 드립니다.",
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_307c5f79f0d2670b4e3e4dcddf925c54.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_3ebc6958ef30f5b15cff6c3af3f60e9b.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_95f95cb465a51155c2699db48a82f3f8.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_b98e18ef8507ebf7ce0d469f0fd48829.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_b8b5f820222ade71447768718634d5dd.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d090e258f824428d74e9a5e80251ad10.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_8fd034cefdcd60391d219350504682dc.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_33b33de1b5d98ccea0456d2bbfc63dcd.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_97cb41dd9047820ac1495775dbed4408.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_92269f09b964d423823f904e2468855b.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   },
   {
    "kind": "item",
@@ -400,13 +427,13 @@
    "textSource": "Q",
    "edited": true,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_c96a1f3f0a6a64d321db719249b68793.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_108da7b3efce23be645f52d3e7aca392.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_e9769d298f130359d7e72d9341c12f94.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_d5598ea1121df05398009baf70d2e48c.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_80531dc4942d81e30efe63e915524a79.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_6cb863fe315c96dc11c98824eca07027.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_e576b83f9eb88acafee0c69092022625.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_82bafd56619189baaea731d1bdd8702d.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_01d2edceef3c1c61d78778b3210979ad.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_3165d42bfd68065b72ff0a3cfd77e005.mp3"
    },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   }
  ]
 }
