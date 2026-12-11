@@ -149,6 +149,8 @@
   <div class="card">
     <h2>목소리</h2>
     <div class="chips cols2" id="voices"></div>
+    <div class="periodline">음량 부스트 — 방송 소리를 몇 배로</div>
+    <div class="chips cols3" id="boost"></div>
   </div>
 
   <div class="card">
@@ -157,7 +159,7 @@
     <div class="chips cols2" id="loops" style="margin-top:8px"></div>
     <div class="periodline">쉬는 주기 — 몇 분마다 쉴지</div>
     <div class="chips cols3" id="restEvery"></div>
-    <div class="periodline">쉬는 시간 — 얼마나 쉴지 (쉬는 주기를 켜면 5분부터)</div>
+    <div class="periodline" id="restHint">쉬는 시간 — 얼마나 쉴지 (쉬는 주기를 켜면 5분부터)</div>
     <div class="chips cols3" id="rests"></div>
   </div>
 
@@ -206,7 +208,7 @@
   </div>
 </div>
 
-<audio id="player" preload="auto"></audio>
+<audio id="player" preload="auto" crossorigin="anonymous"></audio>
 <audio id="keepalive" src="silent.mp3" loop preload="auto"></audio>
 <div class="toast" id="toast"></div>
 
@@ -235,6 +237,12 @@
   var current = null;           // {type:'item'|'rec', key, name}
   var wakeLock = null;
   var recs = [];                // {id, name, blob, size, added, url}
+  var BOOSTS = [[1, "보통 1x"], [2, "크게 2x"], [3, "최대 3x"]];
+  var boost = parseFloat(LS.get("jb.boost", "2"));
+  if (!BOOSTS.some(function (o) { return o[0] === boost; })) boost = 2;
+  // Web Audio 실시간 증폭: <audio> → 컴프레서(찍어짐 방지) → 게인(부스트) → 스피커
+  // (mp3 가 이미 0dB 까지 올라가 있어 <audio> volume 만으로는 더 커지지 않는다)
+  var audioCtx = null, boostSrc = null, boostComp = null, gainNode = null, boostFailed = false;
   var recIdx = 0;
   var skipStreak = 0;
 
@@ -248,6 +256,7 @@
   if (isNaN(restEveryMin) || !REST_EVERY.some(function (o) { return o[0] === restEveryMin; })) restEveryMin = 0;
   var restMin = parseInt(LS.get("jb.rest", "0"), 10);
   if (isNaN(restMin) || !RESTS.some(function (o) { return o[0] === restMin; })) restMin = 0;
+  if (!restEveryMin) restMin = 0;   // 쉬는 주기가 '안 쉼'이면 쉬는 시간도 없다
   var sessionPlayStartMs = 0;  // ▶ 를 누른 시각(쉬는 주기 기준)
   var waitTimer = null;        // 쉬는 시간 카운트다운
   var restEndAt = 0;
@@ -489,11 +498,12 @@
       b.onclick = function () {
         restEveryMin = o[0];
         if (restEveryMin && !restMin) restMin = 5;   // 쉬는 주기를 켰는데 쉬는 시간이 비어 있으면 5분
+        if (!restEveryMin) restMin = 0;              // '안 쉼'으로 돌리면 쉬는 시간도 없음으로
         LS.set("jb.restEvery", String(restEveryMin));
         LS.set("jb.rest", String(restMin));
         renderRestEvery();
         renderRests();
-        toast(restEveryMin ? ("쉬는 주기 · " + o[1] + " · 쉬는 시간 " + restMin + "분") : "쉬는 주기 · 안 쉼");
+        toast(restEveryMin ? ("쉬는 주기 · " + o[1] + " · 쉬는 시간 " + restMin + "분") : "쉬는 주기 · 안 쉼 (쉬는 시간도 없음)");
       };
       box.appendChild(b);
     });
@@ -501,7 +511,13 @@
 
   function renderRests() {
     var box = $("rests");
+    var off = !restEveryMin;   // 쉬는 주기가 '안 쉼'이면 이 줄은 흐리게 보이되, 누르면 켜진다
+    box.style.opacity = off ? "0.45" : "1";
     box.innerHTML = "";
+    var hint = $("restHint");
+    if (hint) hint.textContent = off
+      ? "쉬는 시간 — 안 쉼 상태 · 하나를 누르면 30분마다로 켜집니다"
+      : "쉬는 시간 — 얼마나 쉴지";
     RESTS.forEach(function (o) {
       var b = document.createElement("button");
       b.type = "button";
@@ -772,9 +788,92 @@
     }
   }
 
+  // 음량 부스트 — 그래프를 한 번만 만들고 게인만 바꿔 재생 중에도 바로 적용된다.
+  function setupBoost() {
+    if (boostFailed) return null;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { boostFailed = true; return null; }
+    if (!audioCtx) {
+      try {
+        audioCtx = new AC();
+        boostSrc = audioCtx.createMediaElementSource(player);
+        boostComp = audioCtx.createDynamicsCompressor();
+        boostComp.threshold.value = -14;   // 이 위로 올라오는 소리만 눌러 준다
+        boostComp.knee.value = 6;
+        boostComp.ratio.value = 12;
+        boostComp.attack.value = 0.002;
+        boostComp.release.value = 0.1;
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = boost;
+        boostSrc.connect(boostComp);
+        boostComp.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+      } catch (e) {
+        // CORS·오래된 브라우저 등: 부스트 없이 일반 <audio> 로 안전하게 돌린다
+        boostFailed = true;
+        try { if (boostSrc) boostSrc.disconnect(); } catch (e2) {}
+        try { if (boostComp) boostComp.disconnect(); } catch (e2) {}
+        try { if (gainNode) gainNode.disconnect(); } catch (e2) {}
+        try { if (audioCtx && audioCtx.close) audioCtx.close(); } catch (e2) {}
+        audioCtx = null; boostSrc = null; boostComp = null; gainNode = null;
+        setSub("음량 부스트를 켜지 못해 보통 음량으로 재생합니다.");
+        return null;
+      }
+    }
+    // ▶ 를 누른 김에 깨워 둔다(모바일 브라우저 정책)
+    try { if (audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {}
+    try { gainNode.gain.value = boost; } catch (e) {}
+    return gainNode;
+  }
+
+  function applyBoost() {
+    try { if (gainNode && audioCtx) gainNode.gain.value = boost; } catch (e) {}
+  }
+
+  function renderBoosts() {
+    var box = $("boost");
+    if (!box) return;
+    box.innerHTML = "";
+    BOOSTS.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (boost === o[0] ? " on" : "");
+      b.textContent = o[1];
+      b.onclick = function () {
+        boost = o[0];
+        LS.set("jb.boost", String(boost));
+        applyBoost();
+        renderBoosts();
+        toast("음량 부스트 · " + o[1] + (playing ? " (지금 바로 적용)" : ""));
+      };
+      box.appendChild(b);
+    });
+  }
+
+  // 점검용: 브라우저 콘솔에서 __jbBoost() 로 AudioContext·게인 상태를 볼 수 있게
+  window.__jbBoost = function () {
+    return {
+      context: audioCtx ? audioCtx.state : null,
+      gain: gainNode ? gainNode.gain.value : null,
+      boost: boost,
+      failed: boostFailed
+    };
+  };
+
+  // 화면이 꺼졌다 켜지거나 트랙이 새로 시작할 때 AudioContext 가 잠들어 있으면 걸어 둔다
+  player.addEventListener("play", function () {
+    try { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {}
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") {
+      try { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {}
+    }
+  });
+
   function beginPlayback() {
     playing = true;
     setPlayingUI(true);
+    setupBoost();   // 사용자가 ▶ 를 누른 순간에만 AudioContext 를 깨운다
     keepAwake();
     // 구형 폰에서 화면이 꺼져도 재생이 이어지도록 무음 오디오를 계속 흘려 둔다.
     try {
@@ -1082,6 +1181,7 @@
   renderLoops();
   renderRestEvery();
   renderRests();
+  renderBoosts();
   setWakePill(null);
   loadRecs();
   loadData(false);

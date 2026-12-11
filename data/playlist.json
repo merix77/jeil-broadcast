@@ -1,5 +1,5 @@
 {
- "version": "5c55e3e9dd24",
+ "version": "dd5e507021d6",
  "date": "2026-12-11",
  "weekday": "금",
  "timeSlot": "오후 장보기",
@@ -17,8 +17,8 @@
   "season": "겨울",
   "term": "대설"
  },
- "generatedAt": "12월 11일 15:04",
- "generatedAtISO": "2026-12-11T15:04:23+0900",
+ "generatedAt": "12월 11일 16:06",
+ "generatedAtISO": "2026-12-11T16:06:25+0900",
  "randomVoice": {
   "id": "DbbNuBL7lf62XwY7arQb",
   "name": "Hugo",
@@ -29,31 +29,31 @@
    "id": "Cm89zxZzEGaMu7ajYw2K",
    "label": "유진",
    "ready": 16,
-   "total": 16
+   "total": 17
   },
   {
    "id": "HcMLbdbsDrYk09bKNfCf",
    "label": "SM 광고홍보",
    "ready": 16,
-   "total": 16
+   "total": 17
   },
   {
    "id": "DVso8k6q6ej2US2Ix1Qp",
    "label": "Francisco",
    "ready": 16,
-   "total": 16
+   "total": 17
   },
   {
    "id": "DbbNuBL7lf62XwY7arQb",
    "label": "Hugo",
    "ready": 16,
-   "total": 16
+   "total": 17
   },
   {
    "id": "1cvYB6rUehyXhtWlXQnf",
    "label": "Trisha",
    "ready": 16,
-   "total": 16
+   "total": 17
   }
  ],
  "items": [
@@ -297,17 +297,11 @@
    "price600": 32400,
    "sale": false,
    "sale600": 0,
-   "text": "국내산 육우 차돌박이, 백 그램에 5,400원입니다. 특유의 차돌향이 고소합니다.",
+   "text": "국내산 차돌박이, 백 그램에 5,400원입니다. 특유의 차돌향이 고소합니다.",
    "textSource": "Q",
    "edited": true,
-   "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_2794074b3e73a705734751540adf10f7.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_a69b846c6822364c7822bac73f1433b0.mp3",
-    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_d4a4c157648623784bdbe6e1287c4653.mp3",
-    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_843ed0d1f8d9fd0044ca31c2e8d14b6c.mp3",
-    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_fa94c00cc82c2761c108ed5b925b5d01.mp3"
-   },
-   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+   "audio": {},
+   "defaultVoice": ""
   },
   {
    "kind": "item",
@@ -340,8 +334,8 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 채끝등심, 백 그램에 7,000원입니다. 등심 뒤쪽에 붙은 부위라 감칠맛이 있습니다.",
-   "textSource": "P",
-   "edited": false,
+   "textSource": "Q",
+   "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_8212b7fd3be6990f1c812939bc1ca5ec.mp3",
     "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_e3e88b0f67782cfde00703d98b76df34.mp3",
@@ -390,6 +384,27 @@
     "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_95f95cb465a51155c2699db48a82f3f8.mp3",
     "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_b98e18ef8507ebf7ce0d469f0fd48829.mp3",
     "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_b8b5f820222ade71447768718634d5dd.mp3"
+   },
+   "defaultVoice": "DbbNuBL7lf62XwY7arQb"
+  },
+  {
+   "kind": "item",
+   "name": "국내산 소불고기",
+   "category": "소고기·직접가공",
+   "readUnit": "1근만",
+   "price100": 3300,
+   "price600": 19800,
+   "sale": false,
+   "sale600": 0,
+   "text": "국내산 소불고기 한근에 19,800원입니다. 얇게 썰어 부드럽고 양념에 잘어울립니다.",
+   "textSource": "Q",
+   "edited": true,
+   "audio": {
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_c96a1f3f0a6a64d321db719249b68793.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_108da7b3efce23be645f52d3e7aca392.mp3",
+    "DVso8k6q6ej2US2Ix1Qp": "audio/elevenlabs_DVso8k6q6ej2US2Ix1Qp_e9769d298f130359d7e72d9341c12f94.mp3",
+    "DbbNuBL7lf62XwY7arQb": "audio/elevenlabs_DbbNuBL7lf62XwY7arQb_d5598ea1121df05398009baf70d2e48c.mp3",
+    "1cvYB6rUehyXhtWlXQnf": "audio/elevenlabs_1cvYB6rUehyXhtWlXQnf_80531dc4942d81e30efe63e915524a79.mp3"
    },
    "defaultVoice": "DbbNuBL7lf62XwY7arQb"
   }
