@@ -1,15 +1,15 @@
 {
- "version": "ef8e3b7dfd78",
- "date": "2026-12-11",
- "weekday": "금",
+ "version": "138124db0402",
+ "date": "2026-12-12",
+ "weekday": "토",
  "timeSlot": "저녁 장보기",
  "season": "겨울",
  "term": "대설",
  "weather": "흐림",
  "mood": "금·토 · 마감 타임 · 주말 장보기",
  "conditions": {
-  "date": "2026-12-11",
-  "weekday": "금",
+  "date": "2026-12-12",
+  "weekday": "토",
   "dayType": "금·토",
   "weather": "흐림",
   "timeSlot": "저녁 장보기",
@@ -17,8 +17,8 @@
   "season": "겨울",
   "term": "대설"
  },
- "generatedAt": "12월 11일 18:32",
- "generatedAtISO": "2026-12-11T18:32:05+0900",
+ "generatedAt": "12월 12일 18:06",
+ "generatedAtISO": "2026-12-12T18:06:59+0900",
  "randomVoice": {
   "id": "Cm89zxZzEGaMu7ajYw2K",
   "name": "유진",
@@ -423,15 +423,15 @@
    "price600": 19800,
    "sale": false,
    "sale600": 0,
-   "text": "국내산 소불고기 한근에 19,800원입니다. 얇게 썰어 부드럽고 양념에 잘어울립니다.",
-   "textSource": "R",
-   "edited": true,
+   "text": "국내산 소불고기, 한 근에 19,800원입니다. 얇게 썰어 부드럽고 양념에 잘 어울립니다.",
+   "textSource": "Q",
+   "edited": false,
    "audio": {
-    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_6cb863fe315c96dc11c98824eca07027.mp3",
-    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_e576b83f9eb88acafee0c69092022625.mp3",
-    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_82bafd56619189baaea731d1bdd8702d.mp3",
-    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_01d2edceef3c1c61d78778b3210979ad.mp3",
-    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_3165d42bfd68065b72ff0a3cfd77e005.mp3"
+    "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_05b9f465b6ce34a9d2192e628a6b870e.mp3",
+    "HcMLbdbsDrYk09bKNfCf": "audio/elevenlabs_HcMLbdbsDrYk09bKNfCf_54d10b93c3ba1df7585013ec575d5dd1.mp3",
+    "xsfFw9plbX0VhNMhHgl1": "audio/elevenlabs_xsfFw9plbX0VhNMhHgl1_7aac0efb684ca7c3a08bfba3dad4a70d.mp3",
+    "AWZfNB5bhdhHgZbXMSgx": "audio/elevenlabs_AWZfNB5bhdhHgZbXMSgx_bc34666a2efa261c434093099dabb1d4.mp3",
+    "M0glFuuemBDoLghG62l7": "audio/elevenlabs_M0glFuuemBDoLghG62l7_aed686074b7317e9a5f99becc78f634b.mp3"
    },
    "defaultVoice": "Cm89zxZzEGaMu7ajYw2K"
   }
