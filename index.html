@@ -920,6 +920,8 @@
     stopAll(true);
     mode = "broadcast";
     beginPlayback();
+    // 새로 시작할 때도 랜덤 모드면 지난 바퀴와 다른 성우로
+    if (voice === "random") { startLap(lapVoice); renderVoices(); }
     idx = 0;
     playCurrent();
   };
