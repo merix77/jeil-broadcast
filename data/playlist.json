@@ -17,8 +17,8 @@
   "season": "겨울",
   "term": "대설"
  },
- "generatedAt": "12월 11일 18:07",
- "generatedAtISO": "2026-12-11T18:07:53+0900",
+ "generatedAt": "12월 11일 18:32",
+ "generatedAtISO": "2026-12-11T18:32:05+0900",
  "randomVoice": {
   "id": "Cm89zxZzEGaMu7ajYw2K",
   "name": "유진",
@@ -88,7 +88,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 한돈 생삼겹살, 한 근에 16,800원입니다. 아침에 작업한 고기라 지방과 살코기 비율이 좋습니다",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_e7e400b24d9dd017734476d0e9693c9f.mp3",
@@ -109,7 +109,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 한돈 목살, 한 근에 15,800원입니다. 지방이 적고 부드러워 구이, 수육, 찜요리등 다양한 요리에 잘 어울립니다",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_a408dfb8fa1b82876bfc996bbc3a26bd.mp3",
@@ -130,7 +130,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 한돈 등갈비, 한 근에 15,800원입니다. 뼈에 붙은 살이 두툼해 구이나 찜으로 좋습니다.",
-   "textSource": "P",
+   "textSource": "Q",
    "edited": false,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d016a9ebf8007b20a550c91998115113.mp3",
@@ -151,7 +151,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 한돈 돼지갈비, 한 근에 8,800원입니다. 고기 두께가 있어 양념해 굽거나 찜으로 쓰기 좋습니다. 양념 재우실 거면 지금 챙기세요.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_e66d6581ef863f9592e28b255b9f9b2b.mp3",
@@ -172,7 +172,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 한돈 등심, 한 근에 7,800원입니다. 기름기가 적어 돈가스나 카레,짜장, 잡채로 쓰기 좋습니다.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_cc9e32cf64b7493a59b0068ececa474a.mp3",
@@ -193,7 +193,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 한돈 앞다리살, 한 근에 9,400원입니다. 앞다리 부위라 결이 고르고 볶아도 부드럽습니다.",
-   "textSource": "P",
+   "textSource": "Q",
    "edited": false,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_87716173f11bc597d7df5f43ca88cc1e.mp3",
@@ -214,7 +214,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 한돈 대패 꽃목살, 한 근에 15,800원입니다. 지방적고 부드러운 목살을 얇게 썰어 쉽게 구워 편하게 드실수 있습니다.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_32f4643df85644d22ec2174c539cc122.mp3",
@@ -235,7 +235,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 한돈 생고기, 한 근에 4,800원입니다. 기름기 적은 뒷다리라 불고기나 장조림에 씁니다.",
-   "textSource": "P",
+   "textSource": "Q",
    "edited": false,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_2d2906f15b4e1c65b280021a6538a174.mp3",
@@ -256,7 +256,7 @@
    "sale": false,
    "sale600": 0,
    "text": "추억의 냉동삼겹살, 한 근에 9,000원입니다. 저렴하고 맛있는 삼겹살입니다.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_28128e6ca5dedef9d871270c59f9334f.mp3",
@@ -298,7 +298,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 양지 국거리, 백 그램에 3,500원, 한 근에 21,000원입니다. 오래 끓일수록 국물맛이 진하며 고기가 퍼지지 않고 씹는 맛이 살아 있습니다.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_dbedb468c5a71fbb9bb881116b32bcae.mp3",
@@ -319,7 +319,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 차돌박이, 백 그램에 5,400원입니다. 특유의 차돌향이 고소합니다.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_62641b109f36eef7cf17653bb0c46976.mp3",
@@ -340,7 +340,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 꽃등심, 백 그램에 8,000원입니다. 기름기가 적고 결이 고와 구이로 무난합니다.",
-   "textSource": "P",
+   "textSource": "Q",
    "edited": false,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_01e04ed6921763ac5bd0234330713690.mp3",
@@ -361,7 +361,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 채끝등심, 백 그램에 7,000원입니다. 등심 뒤쪽에 붙은 부위라 부드럽고 감칠맛이 있습니다.",
-   "textSource": "P",
+   "textSource": "Q",
    "edited": false,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_576a14e18876f4b17e23c5a924290116.mp3",
@@ -382,7 +382,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 특수부위, 백 그램에 9,000원입니다. 소한마리에서 적게 나오는 부드럽고 맛있는 귀한부위입니다.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_703602f1655e64c91c873e191b75b23e.mp3",
@@ -403,7 +403,7 @@
    "sale": false,
    "sale600": 0,
    "text": "매장에서 직접 바로 손질해 더 싱싱한 육회, 한 팩에 12,000원입니다. 소스도 같이 드립니다.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_d090e258f824428d74e9a5e80251ad10.mp3",
@@ -424,7 +424,7 @@
    "sale": false,
    "sale600": 0,
    "text": "국내산 소불고기 한근에 19,800원입니다. 얇게 썰어 부드럽고 양념에 잘어울립니다.",
-   "textSource": "Q",
+   "textSource": "R",
    "edited": true,
    "audio": {
     "Cm89zxZzEGaMu7ajYw2K": "audio/elevenlabs_Cm89zxZzEGaMu7ajYw2K_6cb863fe315c96dc11c98824eca07027.mp3",

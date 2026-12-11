@@ -4,9 +4,11 @@
 //
 // 규칙은 scheduled-actions/🤖-방송-AI-음성-준비/scripts/jeil_web_sync.py 의
 // build_script() / build_playlist() 와 같게 맞췄다.
-//   · 사용여부(Y) + D열 멘트용 품목명이 있고 Q(최종) 또는 P(자동) 멘트가 있는 행만
+//   · 사용여부(Y) + E열 멘트용 품목명이 있고 R(최종) 또는 Q(자동) 멘트가 있는 행만
 //   · "※ 가격이…" 안내문 행은 방송하지 않는다
-//   · 여는 말(B5) → 돼지 품목 → (돼지·소 둘 다 있을 때) 소고기 안내(D5) → 소 품목
+//   · 여는 말(C5) → 세일 품목 전부(돼지→소) → 일반 돼지 → (일반 소가 있을 때) 소고기 안내(E5) → 일반 소
+//   · 일반 돼지·소는 B열(순서) 숫자 오름차순 먼저, 비었거나 숫자가 아니면 시트 순서대로 뒤에 (2026-12-11)
+//   · 세일 품목은 B열 순서를 무시하고 무조건 맨 앞(세일끼리는 돼지→소, 같은 축종 안에서는 시트 순서)
 //   · 기존 정적 mp3(data/playlist.json 의 audio 경로)와 품목명+최종멘트가 같으면
 //     그 파일을 그대로 쓰고, 새로 켜졌거나 문구가 바뀐 품목만 /api/speak 로 만든다.
 
@@ -143,16 +145,16 @@ function parseSheet(rows) {
   for (const row of rows) {
     const label = cell(row, 0);
     if (label === "오늘의 방송 조건") {
-      conditions.date = dateStr(cell(row, 2));
-      conditions.weekday = cell(row, 4);
-      conditions.dayType = cell(row, 6);
-      conditions.weather = cell(row, 8);
-      conditions.timeSlot = cell(row, 12) || cell(row, 10);
+      conditions.date = dateStr(cell(row, 3));
+      conditions.weekday = cell(row, 5);
+      conditions.dayType = cell(row, 7);
+      conditions.weather = cell(row, 9);
+      conditions.timeSlot = cell(row, 13) || cell(row, 11);
     } else if (label === "오늘 분위기") {
-      conditions.mood = cell(row, 1);
+      conditions.mood = cell(row, 2);
     } else if (label === "공통 오프닝") {
-      opening = cell(row, 1);
-      if (cell(row, 2).startsWith("소고기")) bridge = cell(row, 3);
+      opening = cell(row, 2);
+      if (cell(row, 3).startsWith("소고기")) bridge = cell(row, 4);
     }
   }
 
@@ -162,32 +164,33 @@ function parseSheet(rows) {
     const row = rows[i];
     const label = cell(row, 0);
     if (label.startsWith("멘트 수정 학습") || label === "학습 기록" || label === "날짜") break;
-    const name = cell(row, 3);
+    const name = cell(row, 4);
     if (!name || name.startsWith("멘트용 품목명")) continue;
-    const autoText = cell(row, 15);
-    const finalText = cell(row, 16);
+    const autoText = cell(row, 16);
+    const finalText = cell(row, 17);
     const edited = Boolean(finalText) && finalText !== autoText;
     let text = finalText || autoText;
     if (text.startsWith("※")) text = "";
     // 고니님이 Q열에 직접 고친 멘트는 금지어 필터로 자르지 않고 쓴 그대로 방송한다.
     // 자동 생성 멘트(P열)만 cleanScriptText 를 거친다.
     if (!edited) text = cleanScriptText(text);
-    const sale600 = num(cell(row, 10));
-    const onSale = truthy(cell(row, 9)) && sale600 > 0;
+    const sale600 = num(cell(row, 11));
+    const onSale = truthy(cell(row, 10)) && sale600 > 0;
     // 세일 품목은 맨 앞에 특가 세일 안내를 붙인다(사장님이 Q열에 직접 고친 멘트는 그대로).
     if (onSale && !edited && text && !text.startsWith(SALE_PREFIX)) text = SALE_PREFIX + text;
     items.push({
       active: truthy(cell(row, 0)),
-      category: cell(row, 1),
-      sheetItem: cell(row, 2),
+      seq: seqNum(cell(row, 1)),
+      category: cell(row, 2),
+      sheetItem: cell(row, 3),
       name,
-      readUnit: cell(row, 8) || "자동",
+      readUnit: cell(row, 9) || "자동",
       sale: onSale,
       sale600,
-      price100: num(cell(row, 11)),
-      price600: num(cell(row, 12)),
+      price100: num(cell(row, 12)),
+      price600: num(cell(row, 13)),
       text,
-      textSource: edited ? "Q" : "P",
+      textSource: edited ? "R" : "Q",
       edited,
     });
   }
@@ -198,6 +201,20 @@ function parseSheet(rows) {
     conditions.term = termOf(parseInt(m[2], 10), parseInt(m[3], 10));
   }
   return { conditions, opening, bridge, items };
+}
+
+// B열(순서) — 숫자면 그 값, 비었거나 숫자가 아니면 null(시트 순서 유지)
+function seqNum(text) {
+  const s = norm(text);
+  if (!s || !/^\d+(\.\d+)?$/.test(s)) return null;
+  return parseFloat(s);
+}
+
+// 순서 숫자가 적힌 품목을 오름차순으로 먼저, 나머지는 시트 순서대로 뒤에.
+function sortBySeq(list) {
+  const numbered = list.filter((it) => it.seq != null);
+  numbered.sort((a, b) => a.seq - b.seq);
+  return numbered.concat(list.filter((it) => it.seq == null));
 }
 
 function itemKind(it) {
@@ -254,18 +271,19 @@ function buildScript(parsed) {
       text: opening, textSource: "M", edited: false,
     });
   }
-  // 세일 품목이 있으면 여는 말 다음에 세일 품목 전부(돼지→소), 그다음 일반 돼지 → 소고기 안내 → 일반 소.
-  // 세일 품목이 없으면 예전처럼 돼지 → 소고기 안내 → 소 그대로다.
+  // 세일 품목은 B열 순서를 무시하고 여는 말 다음에 전부(돼지→소) 맨 앞으로.
+  // 그다음 일반 돼지 → 소고기 안내 → 일반 소. 일반 돼지·소는 B열 순서 숫자가 적힌 품목이
+  // 오름차순으로 먼저, 비었거나 숫자가 아니면 시트 순서대로 뒤에 붙는다.
   const saleItems = items.filter((it) => it.sale);
   const rest = items.filter((it) => !it.sale);
   const salePork = saleItems.filter((it) => !isBeef(it));
   const saleBeef = saleItems.filter((it) => isBeef(it));
-  const beef = rest.filter((it) => isBeef(it));
-  const pork = rest.filter((it) => !isBeef(it));
+  const beef = sortBySeq(rest.filter((it) => isBeef(it)));
+  const pork = sortBySeq(rest.filter((it) => !isBeef(it)));
   for (const it of salePork) script.push(Object.assign({}, it, { kind: "item" }));
   for (const it of saleBeef) script.push(Object.assign({}, it, { kind: "item" }));
   for (const it of pork) script.push(Object.assign({}, it, { kind: "item" }));
-  if (pork.length && beef.length) {
+  if (beef.length) {
     const bridgeText = cleanScriptText(parsed.bridge);
     if (bridgeText) {
       script.push({
